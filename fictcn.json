@@ -1,0 +1,13 @@
+{
+  "$schema": "https://fict.js.org/schemas/fictcn.schema.json",
+  "version": 1,
+  "style": "tailwind-css-vars",
+  "componentsDir": "src/components/ui",
+  "libDir": "src/lib",
+  "css": "src/styles/globals.css",
+  "tailwindConfig": "tailwind.config.ts",
+  "registry": "builtin",
+  "aliases": {
+    "base": "~"
+  }
+}

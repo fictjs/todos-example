@@ -1,0 +1,54 @@
+{
+  "name": "todo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "fict-kit build",
+    "dev": "fict-kit dev",
+    "inspect": "fict-kit inspect",
+    "lint": "eslint .",
+    "preview": "fict-kit preview",
+    "sync": "fict-kit sync",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:watch": "vitest",
+    "typecheck": "fict-kit sync && tsc --noEmit",
+    "ui": "fictcn"
+  },
+  "dependencies": {
+    "@fictjs/adapter-node": "^0.2.0",
+    "@fictjs/kit": "^0.2.0",
+    "@fictjs/radix-ui": "^0.5.0",
+    "@fictjs/router": "^0.40.0",
+    "@fictjs/runtime": "^0.40.0",
+    "@fictjs/ssr": "^0.40.0",
+    "@fontsource-variable/inter": "^6.0.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "fict": "^0.40.0",
+    "lucide": "^1.96.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fictjs/shadcn": "0.6.0",
+    "@fictjs/vite-plugin": "^0.40.0",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@10.34.5"
+}

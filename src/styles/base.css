@@ -1,0 +1,153 @@
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  color-scheme: light;
+  --ink: #202337;
+  --secondary-ink: #53586e;
+  --muted-ink: #696f85;
+  --hairline: #ececf3;
+  --soft: #f6f6fb;
+  --violet: #6854e7;
+  --tint: #efecff;
+  --primary: 248 76% 61%;
+  --accent: 244 55% 97%;
+  --accent-foreground: 247 66% 54%;
+  --muted-foreground: 228 12% 52%;
+  --ring: 248 80% 70%;
+  --input: 233 23% 89%;
+  --radius: 10px;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+button {
+  cursor: pointer;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    box-shadow 0.16s,
+    border-color 0.16s;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+svg {
+  flex-shrink: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #9886f57a;
+  outline-offset: 2px;
+}
+::selection {
+  background: #ded7ff;
+  color: #312866;
+}
+.icon-button {
+  display: inline-grid;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--muted-ink);
+}
+.icon-button:hover,
+.icon-button[aria-expanded='true'] {
+  background: #77709910;
+  color: var(--ink);
+}
+/* Radix keeps the inactive indicator mounted. */
+[role='radio'][aria-checked='false'] > [data-state='unchecked'] {
+  display: none;
+}
+[data-slot='sheet-overlay'] {
+  background: #22223c56;
+  backdrop-filter: blur(3px);
+}
+.hint {
+  color: white;
+  background: #292940;
+  box-shadow: 0 2px 8px #30205821;
+  z-index: 100;
+}
+.mini-search,
+.mobile-bar {
+  display: none;
+}
+[data-color='violet'] {
+  --dot: #8872f4;
+  --wash: #f0edff;
+  --tint-ink: #6854cc;
+}
+[data-color='mint'] {
+  --dot: #40b99e;
+  --wash: #e2f7f0;
+  --tint-ink: #0f785d;
+}
+[data-color='amber'] {
+  --dot: #f8a544;
+  --wash: #fff1dd;
+  --tint-ink: #9d590a;
+}
+[data-color='rose'] {
+  --dot: #f27d9d;
+  --wash: #ffebf1;
+  --tint-ink: #b53d67;
+}
+[data-color='blue'] {
+  --dot: #629afd;
+  --wash: #e8f1ff;
+  --tint-ink: #386bc5;
+}
+[data-color='cyan'] {
+  --dot: #39b5ce;
+  --wash: #e5f7fb;
+  --tint-ink: #0d778c;
+}
+[data-color='lime'] {
+  --dot: #91bf50;
+  --wash: #eff7df;
+  --tint-ink: #537919;
+}
+[data-color='slate'] {
+  --dot: #868ca2;
+  --wash: #eff0f5;
+  --tint-ink: #60667e;
+}
+.marker {
+  display: inline-grid;
+  width: 19px;
+  place-items: center;
+  flex: none;
+}
+.marker i,
+.list-tag i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+}

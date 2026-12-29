@@ -1,0 +1,204 @@
+main {
+  width: min(100% - clamp(68px, 9vw, 144px), 1060px);
+  justify-self: center;
+  min-width: 0;
+  padding: clamp(30px, 2.8vw, 46px) 0 56px;
+}
+[data-cover='dawn'] {
+  background-image: url('/lake.svg');
+}
+[data-cover='lagoon'] {
+  background-image: url('/lake.svg#lagoon');
+}
+[data-cover='apricot'] {
+  background-image: url('/lake.svg#apricot');
+}
+[data-cover='dusk'] {
+  background-image: url('/lake.svg#dusk');
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  flex-direction: row;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  background-color: #edecff;
+  background-size: 100% 100%;
+  background-position: center;
+  color: #28294c;
+  height: clamp(178px, 14.6vw, 216px);
+  padding: 0 clamp(26px, 2.7vw, 42px);
+  border-radius: 20px;
+}
+.hero-copy {
+  padding: 0;
+  min-width: 0;
+  max-width: 58%;
+}
+.headline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.headline h1 {
+  min-width: 0;
+  font-size: clamp(29px, 2.5vw, 36px);
+  font-weight: 690;
+  letter-spacing: -0.85px;
+  line-height: 1.28;
+}
+.headline h1,
+.date-row span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  font-weight: 480;
+  font-size: 14px;
+  margin-top: 6px;
+  color: #565978;
+}
+.date-row .navigate-date {
+  color: inherit;
+  height: 28px;
+  font-size: inherit;
+  letter-spacing: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin-right: 9px;
+  word-spacing: 3px;
+}
+.date-row .navigate-date:hover,
+.date-row .navigate-date[aria-expanded='true'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: transparent;
+}
+.date-row .icon-button {
+  padding: 0;
+  color: inherit;
+  width: 24px;
+  height: 25px;
+  border-radius: 6px;
+}
+.back-today {
+  height: auto;
+  font-size: 12px;
+  font-weight: 560;
+  padding: 2px 7px;
+  margin-left: 4px;
+  background: #ffffff80;
+  color: #5643c8;
+  border-radius: 6px;
+}
+.progress-line {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: clamp(18px, 1.7vw, 26px);
+  font-size: 13px;
+  font-weight: 490;
+  color: #555878;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.progress-track {
+  background: #59539324;
+  height: 6px;
+  width: clamp(116px, 11vw, 170px);
+}
+.progress-fill {
+  background: linear-gradient(90deg, #8772f8, #6a53ed);
+  border-radius: inherit;
+  transition-duration: 0.35s;
+}
+.change-cover {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #ffffffae;
+  color: #504b7c;
+  border: 1px solid #ffffff63;
+  box-shadow: 0 2px 8px #504b7c0f;
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+}
+.change-cover:hover,
+.change-cover[aria-expanded='true'] {
+  background: white;
+  color: var(--violet);
+}
+.cover-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+.cover-grid button {
+  width: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  background-size: 280px 100%;
+  background-position: 72% center;
+  height: 64px;
+  border-radius: 9px;
+  position: relative;
+}
+.cover-grid button[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 4px var(--violet);
+}
+.cover-grid span {
+  background: var(--violet);
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  position: absolute;
+  border-radius: 50%;
+  bottom: 5px;
+  right: 6px;
+}
+.hero[data-cover='dusk'],
+.hero[data-cover='dusk'] :is(.progress-line, .date-row, .headline .icon-button) {
+  color: white;
+}
+.hero[data-cover='dusk'] .progress-track {
+  background-color: #ffffff40;
+}
+.hero[data-cover='dusk'] .progress-fill {
+  background: white;
+}
+.hero[data-cover='dusk'] .back-today {
+  background-color: #efedfc;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.cover-popup {
+  width: 292px;
+  padding: 16px;
+}
+.cover-popup .popup-label {
+  font-size: 14px;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.danger {
+  color: #cf3d58;
+}
+.danger:hover {
+  background: #ffeff3;
+}
