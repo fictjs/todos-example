@@ -7,13 +7,16 @@
   },
   "scripts": {
     "build": "fict-kit build",
+    "build:pages": "vite build --config vite.pages.config.ts",
     "dev": "fict-kit dev",
     "inspect": "fict-kit inspect",
     "lint": "eslint .",
     "preview": "fict-kit preview",
+    "preview:pages": "vite preview --config vite.pages.config.ts --base /todos-example/",
     "sync": "fict-kit sync",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:pages": "TEST_PAGES=1 playwright test",
     "test:watch": "vitest",
     "typecheck": "fict-kit sync && tsc --noEmit",
     "ui": "fictcn"

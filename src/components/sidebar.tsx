@@ -39,7 +39,7 @@ const viewKeys = Object.keys(views) as (keyof typeof views)[]
 export function Brand() {
   return (
     <span class="brand">
-      <img src="/mark.svg" width="35" height="35" alt="" />
+      <img src="./mark.svg" width="35" height="35" alt="" />
       Dayflow
     </span>
   )
@@ -186,7 +186,7 @@ export function Navigation({ app, mobile }: { app: Planner; mobile?: boolean }) 
           onClick={profile}
         >
           <Avatar class="portrait" aria-hidden="true">
-            <AvatarImage src="/avatar.svg" alt="" />
+            <AvatarImage src="./avatar.svg" alt="" />
             <AvatarFallback>{app.space().name.slice(0, 1)}</AvatarFallback>
           </Avatar>
           <span class="profile-name">

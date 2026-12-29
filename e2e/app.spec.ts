@@ -34,7 +34,7 @@ test.afterEach(async ({ page }) => {
 })
 
 test('adds, stars, completes and restores a task after reload', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await expect(title(page)).toHaveText('我的一天', { timeout: 15_000 })
   await expect(progress(page)).toHaveAttribute('aria-valuemax', '7')
   await input(page).fill('选购咖啡豆')
@@ -57,7 +57,7 @@ test('adds, stars, completes and restores a task after reload', async ({ page })
 })
 
 test('sets the list and time from quick entry and navigates between dates', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await input(page).fill('买返程车票')
   await page.getByTitle('选择清单').click()
   await option(page, '生活').click()
@@ -79,7 +79,7 @@ test('sets the list and time from quick entry and navigates between dates', asyn
 })
 
 test('edits task details and searches for a note across lists', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await row(page, '慢跑').locator('.task-detail').click()
   const form = dialog(page)
   await expect(form.getByTitle('所属清单')).toContainText('运动')
@@ -106,7 +106,7 @@ test('edits task details and searches for a note across lists', async ({ page })
 })
 
 test('filters and sorts, then collapses and expands the pending section', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await button(page, '排序').click()
   await page.getByRole('menuitemradio', { name: '重要优先', exact: true }).click()
   await expect(page.getByRole('listitem').nth(1)).toContainText('慢跑')
@@ -124,7 +124,7 @@ test('filters and sorts, then collapses and expands the pending section', async 
 })
 
 test('creates, renames and deletes a list without losing tasks', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await button(page, '新建清单').click()
   await dialog(page).getByLabel('清单名称').fill('旅行')
   await page.getByRole('radio', { name: '青柠绿', exact: true }).click()
@@ -149,7 +149,7 @@ test('creates, renames and deletes a list without losing tasks', async ({ page }
 })
 
 test('clears only visible completed tasks and supports undo', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await nav(page, '工作').click()
   await button(page, '清空已完成').click()
   await expect(page.getByRole('alertdialog')).toContainText('1 项')
@@ -162,7 +162,7 @@ test('clears only visible completed tasks and supports undo', async ({ page }) =
 })
 
 test('persists profile and cover choices and dismisses editors safely', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await button(page, '更换封面').click()
   await expect(page.locator('[role="radio"] svg:visible')).toHaveCount(1)
   await page.getByRole('radio', { name: '青翠湖畔', exact: true }).click()
@@ -189,7 +189,7 @@ test('persists profile and cover choices and dismisses editors safely', async ({
 
 test('preserves a damaged local record and warns that changes are temporary', async ({ page }) => {
   await page.addInitScript((key) => localStorage.setItem(key, '{broken'), storageKey)
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.getByRole('alert')).toContainText('本地存储不可用')
   await input(page).fill('临时任务')
   await input(page).press('Enter')
@@ -198,11 +198,11 @@ test('preserves a damaged local record and warns that changes are temporary', as
 })
 
 test('updates another tab in the same browser', async ({ page, context }) => {
-  await page.goto('/')
+  await page.goto('./')
   await expect(input(page)).toBeVisible()
   const other = await context.newPage()
   await other.clock.setFixedTime(new Date('2026-12-29T10:05:00+08:00'))
-  await other.goto('/')
+  await other.goto('./')
   await expect(input(other)).toBeVisible()
   await input(page).fill('一起去露营')
   await input(page).press('Enter')
@@ -212,7 +212,7 @@ test('updates another tab in the same browser', async ({ page, context }) => {
 
 test('mobile navigation, search and long task names fit the screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await page.goto('./')
   await button(page, '打开侧栏').click()
   await nav(page, '工作').click()
   await expect(title(page)).toHaveText('工作')
@@ -233,7 +233,7 @@ test('mobile navigation, search and long task names fit the screen', async ({ pa
 })
 
 test('keyboard focus travels from a row menu into the editor and back', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   const more = row(page, '整理新版首页').getByTitle('更多操作')
   await more.focus()
   await page.keyboard.press('Enter')
@@ -255,7 +255,7 @@ test('keyboard focus travels from a row menu into the editor and back', async ({
 })
 
 test('adds an undated task and moves a copy to today', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByTitle('设置日期和时间').click()
   await button(page, '无日期').click()
   await button(page, '确定').click()
@@ -273,7 +273,7 @@ test('adds an undated task and moves a copy to today', async ({ page }) => {
 })
 
 test('the quick-add button also opens an editor and accepts a custom date', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await button(page, '添加').click()
   const form = dialog(page)
   await form.getByLabel('任务名称').fill('取电影票')
@@ -291,7 +291,7 @@ test('the quick-add button also opens an editor and accepts a custom date', asyn
 })
 
 test('keeps an unfinished draft while searching or viewing completed tasks', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await input(page).fill('给花瓶换水')
   const search = page.getByRole('textbox', { name: '搜索任务' })
   await search.fill('洋桔梗')
@@ -306,7 +306,7 @@ test('keeps an unfinished draft while searching or viewing completed tasks', asy
 })
 
 test('can remove the date and time from an existing task', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   const task = row(page, '慢跑')
   await task.locator('.task-detail').click()
   const form = dialog(page)
@@ -322,7 +322,7 @@ test('can remove the date and time from an existing task', async ({ page }) => {
 })
 
 test('navigates across the year with a single keyboard stop in the calendar', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   const jump = page.getByTitle('跳转到日期')
   await jump.click()
   const grid = page.getByRole('grid', { name: '选择日期' })
@@ -349,7 +349,7 @@ test('navigates across the year with a single keyboard stop in the calendar', as
 test('returns to each level after closing a nested picker and discards cancelled changes', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('./')
   const task = row(page, '花店')
   await task.locator('.task-detail').click()
   const editor = page.getByRole('dialog', { name: '编辑任务' })
@@ -376,7 +376,7 @@ test('uses the same minute-accurate pickers on a narrow phone and persists midni
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 640 })
-  await page.goto('/')
+  await page.goto('./')
   await input(page).fill('跨年倒计时')
   const schedule = page.getByTitle('设置日期和时间')
   await schedule.click()
@@ -408,7 +408,7 @@ test('uses the same minute-accurate pickers on a narrow phone and persists midni
 })
 
 test('closes only the active time menu and restores the quick entry defaults', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   const schedule = page.getByTitle('设置日期和时间')
   await schedule.click()
   await page.getByTitle('分钟').click()
@@ -430,7 +430,7 @@ test('restores focus to the correct mobile trigger after search or a nested edit
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await page.goto('./')
   const searchButton = button(page, '打开搜索')
   await searchButton.click()
   const field = page.getByRole('textbox', { name: '搜索任务' })
@@ -451,7 +451,7 @@ test('restores focus to the correct mobile trigger after search or a nested edit
 })
 
 test('the compact sidebar can be reopened with keyboard search', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await button(page, '收起侧栏').click()
   await expect(button(page, '展开侧栏')).toBeVisible()
   await expect(button(page, '打开搜索')).toBeVisible()
@@ -464,7 +464,7 @@ test('supports narrow landscape time entry and a one-handed return to the day vi
   page,
 }) => {
   await page.setViewportSize({ width: 568, height: 320 })
-  await page.goto('/')
+  await page.goto('./')
   const trigger = page.getByTitle('设置日期和时间')
   await trigger.click()
   const picker = page.getByRole('dialog', { name: '设置日期和时间' })
@@ -481,7 +481,7 @@ test('long list names keep their edit action and options inside the phone viewpo
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 640 })
-  await page.goto('/')
+  await page.goto('./')
   await button(page, '打开侧栏').click()
   await button(page, '新建清单').click()
   const name = 'W'.repeat(24)
@@ -499,7 +499,7 @@ test('long list names keep their edit action and options inside the phone viewpo
 })
 
 test('keyboard deletion moves focus to the next task and still offers undo', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   const trigger = row(page, '整理新版首页').getByTitle('更多操作')
   const next = row(page, '和团队').getByTitle('更多操作')
   await trigger.focus()
@@ -519,7 +519,7 @@ test.describe('touch input', () => {
   test('selects portaled times and dates without dismissing the outer drawer or form', async ({
     page,
   }) => {
-    await page.goto('/')
+    await page.goto('./')
     await input(page).fill('逛新书市集')
     await page.getByTitle('设置日期和时间').tap()
     await button(page, '明天').tap()
@@ -558,7 +558,7 @@ test.describe('touch input', () => {
   })
 
   test('tapping outside a date drawer closes it without changing the date', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('./')
     await page.getByTitle('跳转到日期').tap()
     await expect(page.getByRole('grid')).toBeVisible()
     await page.touchscreen.tap(14, 90)
