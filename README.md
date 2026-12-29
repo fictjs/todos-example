@@ -2,6 +2,10 @@
 
 一个用 Fict 0.40.0、Fict Kit 0.2.0 和 Fict 版 shadcn CLI 0.6.0 构建的中文待办示例。界面适配桌面和手机，插画、字体和图标都随应用提供。
 
+[在线体验 Dayflow](https://fictjs.github.io/todos-example/) · [查看构建与部署](https://github.com/fictjs/todos-example/actions/workflows/pages.yml)
+
+在线示例把任务保存在当前浏览器，本地开发和在线站点的数据各自独立。
+
 ![Dayflow 桌面预览](docs/desktop.png)
 
 [手机预览](docs/mobile.png) · [桌面日期与时间](docs/schedule.png) · [手机日期与时间](docs/mobile-schedule.png)
@@ -77,3 +81,18 @@ TEST_PRODUCTION=1 pnpm test:e2e --browser=all
 ```
 
 构建后可运行 `HOST=127.0.0.1 PORT=3000 node dist/index.js` 启动生产服务。
+
+## GitHub Pages
+
+`pnpm build:pages` 通过 Fict Kit 的 Vite 插件构建静态站点，输出到 `dist/pages/`。`src/entry-pages.ts` 直接挂载同一个首页组件，所有资源都使用相对路径。这个版本只需要静态文件。若将来增加服务端数据加载或更多路由，请同时检查这个入口。
+
+```sh
+pnpm build:pages
+pnpm exec playwright install chromium
+pnpm test:pages
+pnpm preview:pages --host 127.0.0.1 --port 4173
+```
+
+打开 [本地 Pages 预览](http://127.0.0.1:4173/todos-example/) 查看与线上一致的项目子路径。
+
+[GitHub Actions 工作流](.github/workflows/pages.yml) 会在提交到 `main` 或向它发起拉取请求时检查组件、类型、代码规范并运行单元测试，随后构建并运行 Chromium 端到端测试。只有 `main` 的构建通过后才会部署到 `github-pages` 环境。也可以在 Actions 中选择 `main` 手动运行工作流。
