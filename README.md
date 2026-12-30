@@ -1,6 +1,6 @@
-# Dayflow · 我的清单
+# Dayflow · My Lists
 
-一个用 Fict 0.40.0、Fict Kit 0.2.0 和 Fict 版 shadcn CLI 0.6.0 构建的中文待办示例。界面适配桌面和手机，插画、字体和图标都随应用提供。
+一个用 Fict 0.40.0、Fict Kit 0.2.0 和 Fict 版 shadcn CLI 0.6.0 构建的双语待办示例。首次访问默认显示英文，可在侧栏底部切换为简体中文。界面适配桌面和手机，插画、字体和图标都随应用提供。
 
 [在线体验 Dayflow](https://fictjs.github.io/todos-example/) · [查看构建与部署](https://github.com/fictjs/todos-example/actions/workflows/pages.yml)
 
@@ -19,7 +19,7 @@ pnpm install --frozen-lockfile
 pnpm dev --host 127.0.0.1 --port 5188
 ```
 
-打开 [Dayflow](http://127.0.0.1:5188/)。首次打开时，应用会根据本地日期创建示例任务。
+打开 [Dayflow](http://127.0.0.1:5188/)。首次打开时，应用会根据本地日期创建示例任务。下文使用简体中文界面中的按钮名称。
 
 - 输入标题按 Enter 快速添加。输入框为空时，点「添加」可以填写备注、清单和时间。
 - 点任务标题编辑，点星形标为重要。每行末尾的菜单可以复制、移动或删除任务。删除后可在底部提示中撤销。
@@ -28,6 +28,15 @@ pnpm dev --host 127.0.0.1 --port 5188
 - 日历从周一开始。键盘进入日期网格后，左右键换日，上下键换周，Home 和 End 跳到本周首尾，Page Up 和 Page Down 切换月份，加 Shift 切换年份。Enter 选中，Esc 逐层关闭。
 - 点「我的清单」旁的加号创建清单。在清单页面点铅笔可编辑或删除，删除清单会将任务移到未分类。
 - 点封面右上角切换配色，点侧栏底部修改昵称。手机上用左上角按钮打开侧栏。
+
+## 语言与翻译
+
+应用使用 [@fictjs/i18n](https://www.npmjs.com/package/@fictjs/i18n)。即使浏览器语言为中文，新用户也会先看到英文。在侧栏底部的 Language 菜单切换 English 或简体中文，手机上先点左上角的菜单按钮。选择单独保存在 `dayflow.language`。如果浏览器禁用本地存储，切换仅在当前页面有效。
+
+- `locales/en/common.json` 是界面文案源文件，`locales/zh-CN/common.json` 提供简体中文翻译。日期、无障碍标签、提示和数量文案随界面一起切换。
+- 两种语言的 `examples.json` 提供初始示例。切换时只翻译仍保留原始示例值的清单名称、任务标题和备注。自建内容和昵称保持原样。
+- `fict-i18n.config.ts` 配置英文回退及翻译校验。`pnpm i18n` 使用 `@fictjs/i18n-tools` 检查缺失或多余的键和不兼容的参数，生成词典及类型到 `src/i18n.generated/`。生成文件无需提交。启动开发服务器、构建、类型检查和单元测试会自动编译词典，开发期间修改文案后再运行一次 `pnpm i18n`。
+- `src/lib/i18n.ts` 在应用挂载时加载两种语言的词典。切换语言无需刷新页面或请求翻译文件。
 
 ## 实现
 
@@ -57,9 +66,9 @@ Kit 官方脚手架使用 Node 适配器和 Playwright。组件通过 `@fictjs/s
 
 日期按本地日历保存，避免 UTC 转换导致日期偏移。时间用两个 Select 选择，范围为 00:00 至 23:59，精确到分钟。只选小时会默认整点，只选分钟会默认 00 时。可以只清除日期或只清除时间。窄屏或低高度窗口会将日历放到底部抽屉里。
 
-用 `pnpm ui doctor` 检查项目配置，`pnpm ui diff` 查看组件定制。Calendar 增加了日期读音、周行语义和键盘导航。Select 在展开时挂载菜单，避免被外层弹窗隐藏。Popover、Tooltip 补充了 Portal 导出，Popover 还调整了标题层级。Dialog 和 Toast 使用中文关闭标签，Sheet 为遮罩提供了样式标记。升级组件时请保留这些改动。
+用 `pnpm ui doctor` 检查项目配置，`pnpm ui diff` 查看组件定制。Calendar 增加了日期读音、周行语义和键盘导航。Select 在展开时挂载菜单，避免被外层弹窗隐藏。Popover、Tooltip 补充了 Portal 导出，Popover 还调整了标题层级。Dialog 和 Toast 的关闭标签跟随界面语言，Sheet 为遮罩提供了样式标记。升级组件时请保留这些改动。
 
-页面以 `ssr: false` 在浏览器运行。任务和偏好写入当前站点的 `localStorage`，键为 `dayflow.workspace.v1`。同源标签页会接收保存事件，多个标签页同时修改时以最后一次写入为准。换浏览器、切换域名或端口会使用不同的数据。清除站点数据会丢失本地任务，没有账号或云端备份。存储不可用或已有数据无法解析时，页面显示提示，保留原记录，改动只在本页有效。
+页面以 `ssr: false` 在浏览器运行。任务和工作区设置写入当前站点的 `localStorage`，键为 `dayflow.workspace.v1`。同源标签页会接收保存事件，多个标签页同时修改时以最后一次写入为准。换浏览器、切换域名或端口会使用不同的数据。清除站点数据会丢失本地任务，没有账号或云端备份。存储不可用或已有数据无法解析时，页面显示提示，保留原记录，改动只在本页有效。
 
 ## 验证
 
