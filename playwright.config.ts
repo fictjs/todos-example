@@ -23,7 +23,7 @@ export default defineConfig({
       ? 'pnpm preview:pages --host 127.0.0.1 --strictPort --port ' + port
       : production
         ? 'node dist/index.js'
-        : 'fict-kit dev --host 127.0.0.1 --port ' + port,
+        : 'pnpm dev --host 127.0.0.1 --port ' + port,
     env: { PORT: String(port), HOST: '127.0.0.1' },
     url: baseURL,
     reuseExistingServer: false,
