@@ -55,3 +55,14 @@ test('mobile sidebar switches languages even with storage blocked', async ({ pag
   await expect(page.getByRole('alert')).toContainText('本地存储不可用')
   expect(await page.pageErrors()).toEqual([])
 })
+
+test('keeps the Tomorrow shortcut readable across New Year on narrow screens', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-31T10:05:00+08:00'))
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('./')
+  const date = page.getByTitle('Set date and time')
+  await date.click()
+  await page.getByRole('button', { name: 'Tomorrow', exact: true }).click()
+  await page.getByRole('button', { name: 'Done', exact: true }).click()
+  await expect(date).toHaveText('Tomorrow')
+})

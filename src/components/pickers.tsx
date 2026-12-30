@@ -4,7 +4,7 @@ import { createSignal } from 'fict/advanced'
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock3, List, X } from 'lucide'
 import { isMobile, subscribeIsMobile } from '~/lib/hooks/is-mobile'
 import { useDayLabels } from '~/lib/i18n'
-import { dayKey, shiftDay, type TaskList } from '~/lib/tasks'
+import { dayKey, relativeDay, shiftDay, type TaskList } from '~/lib/tasks'
 import { focusChoice } from './choice-focus'
 import { Icon } from './icon'
 import { Button } from './ui/button'
@@ -144,7 +144,13 @@ export function DatePicker(props: DatePickerProps) {
   }
   const shortLabel = () => {
     const value = label()
-    if (!quick || !props.day || !drawer() || props.day.slice(0, 4) === props.today.slice(0, 4))
+    if (
+      !quick ||
+      !props.day ||
+      !drawer() ||
+      relativeDay(props.day, props.today) ||
+      props.day.slice(0, 4) === props.today.slice(0, 4)
+    )
       return value
     return locale() === 'zh-CN'
       ? props.day.split('-').map(Number).join('/')
