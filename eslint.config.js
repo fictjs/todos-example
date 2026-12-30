@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint'
 
 export default defineConfig(
   {
-    ignores: ['dist/**', '.fict/**', 'node_modules/**', 'playwright-report/**', 'test-results/**'],
+    ignores: ['src/i18n.generated/**', 'dist/**', '.fict/**', 'node_modules/**', 'playwright-report/**', 'test-results/**'],
   },
   {
     files: ['**/*.cjs'],

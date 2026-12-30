@@ -11,6 +11,9 @@ importers:
       '@fictjs/adapter-node':
         specifier: ^0.2.0
         version: 0.2.0(@fictjs/kit@0.2.0(@fictjs/router@0.40.0)(@fictjs/runtime@0.40.0)(@fictjs/ssr@0.40.0)(@fictjs/vite-plugin@0.40.0(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)))(fict@0.40.0)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)))
+      '@fictjs/i18n':
+        specifier: 0.1.1
+        version: 0.1.1(@fictjs/runtime@0.40.0)
       '@fictjs/kit':
         specifier: ^0.2.0
         version: 0.2.0(@fictjs/router@0.40.0)(@fictjs/runtime@0.40.0)(@fictjs/ssr@0.40.0)(@fictjs/vite-plugin@0.40.0(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)))(fict@0.40.0)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0))
@@ -48,6 +51,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0))
+      '@fictjs/i18n-tools':
+        specifier: 0.1.1
+        version: 0.1.1(@fictjs/runtime@0.40.0)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0))
       '@fictjs/shadcn':
         specifier: 0.6.0
         version: 0.6.0
@@ -421,6 +427,22 @@ packages:
     peerDependencies:
       '@fictjs/runtime': '>=0.40.0'
 
+  '@fictjs/i18n-tools@0.1.1':
+    resolution: {integrity: sha512-N7F+ugpLaAi+a9/2Fz2HALeOnSX8sMLDeT2K4UKb0e5OqC3m9YWpjH7mv2MKIIb0ZgdbynpHPsRAiGJ6kMdpZQ==}
+    engines: {node: '>=22.18'}
+    hasBin: true
+    peerDependencies:
+      vite: ^7.3.8 || ^8.4.6
+    peerDependenciesMeta:
+      vite:
+        optional: true
+
+  '@fictjs/i18n@0.1.1':
+    resolution: {integrity: sha512-m6L00ZLtzeZGHKZmlOUHJ6gU4KUv90VOMiCwzGHALF4aVx3zzUYoq0O5qPE4Lf505aUJGzDqCFbPyJRu57fkfg==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@fictjs/runtime': ^0.40.0
+
   '@fictjs/id@0.5.0':
     resolution: {integrity: sha512-7n+qMj1e8M5tgNr72+jX+XPTBn9u4ZOKu5mD6ZlARAGs1FeXe8kVotb7XJYnA5WeCmVJBT7mX4o3NVyT9lZHjw==}
     engines: {node: '>=22.13.0'}
@@ -710,6 +732,12 @@ packages:
 
   '@fontsource-variable/inter@6.0.1':
     resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
+
+  '@formatjs/icu-messageformat-parser@3.5.24':
+    resolution: {integrity: sha512-1gjHwcQ+lAWoWcUbMYT8CMq+IRLJUsrHduWgeHrLpySeY5EugD5yIEIcwgysPM3rvnC1OL2Vbxg5Al03igGidg==}
+
+  '@formatjs/icu-skeleton-parser@2.2.0':
+    resolution: {integrity: sha512-aFO/ICKVRpulG8b4dIh5cIGwmV1WoYcWyQPWaf4NNg5THV6dt1audtbXiN7P18sviOBy5hOj9J024gwWZ+O0gQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1132,6 +1160,10 @@ packages:
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
+
+  chokidar@5.0.0:
+    resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
+    engines: {node: '>= 20.19.0'}
 
   class-variance-authority@0.7.1:
     resolution: {integrity: sha512-Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg==}
@@ -1594,6 +1626,10 @@ packages:
   qified@0.13.4:
     resolution: {integrity: sha512-LaDq8WI96p84Ep/TLtUevOKqrf5SNG1F/tGWIqNvWXpJVUoxED4BFYEs0aPxqDGTkHhp8flRhVzIEiO7F9GOPA==}
     engines: {node: '>=22'}
+
+  readdirp@5.1.1:
+    resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
+    engines: {node: '>= 20.19.0'}
 
   rolldown@1.6.0:
     resolution: {integrity: sha512-H0C5vEUKNnSf+RE2ZAx4VHMOX8taWVXwTaQTXVvluKxJyew/IBeyK+WzAIobk4CkV7RGkxb43SVnggpsk4O3MQ==}
@@ -2198,6 +2234,24 @@ snapshots:
       '@fictjs/use-controllable-state': 0.5.0(@fictjs/runtime@0.40.0)
       '@fictjs/use-layout-effect': 0.5.0(@fictjs/runtime@0.40.0)
 
+  '@fictjs/i18n-tools@0.1.1(@fictjs/runtime@0.40.0)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0))':
+    dependencies:
+      '@fictjs/i18n': 0.1.1(@fictjs/runtime@0.40.0)
+      '@formatjs/icu-messageformat-parser': 3.5.24
+      chokidar: 5.0.0
+      jsonc-parser: 3.3.1
+      magic-string: 0.30.21
+      tinyglobby: 0.2.17
+      typescript: 5.9.3
+    optionalDependencies:
+      vite: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)
+    transitivePeerDependencies:
+      - '@fictjs/runtime'
+
+  '@fictjs/i18n@0.1.1(@fictjs/runtime@0.40.0)':
+    dependencies:
+      '@fictjs/runtime': 0.40.0
+
   '@fictjs/id@0.5.0(@fictjs/runtime@0.40.0)':
     dependencies:
       '@fictjs/runtime': 0.40.0
@@ -2678,6 +2732,12 @@ snapshots:
 
   '@fontsource-variable/inter@6.0.1': {}
 
+  '@formatjs/icu-messageformat-parser@3.5.24':
+    dependencies:
+      '@formatjs/icu-skeleton-parser': 2.2.0
+
+  '@formatjs/icu-skeleton-parser@2.2.0': {}
+
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -3034,6 +3094,10 @@ snapshots:
   caniuse-lite@1.0.30001835: {}
 
   chai@6.3.0: {}
+
+  chokidar@5.0.0:
+    dependencies:
+      readdirp: 5.1.1
 
   class-variance-authority@0.7.1:
     dependencies:
@@ -3418,6 +3482,8 @@ snapshots:
   qified@0.13.4:
     dependencies:
       hookified: 3.3.1
+
+  readdirp@5.1.1: {}
 
   rolldown@1.6.0:
     dependencies:

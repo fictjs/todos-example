@@ -17,6 +17,7 @@
     "test",
     "e2e",
     "fict.config.ts",
+    "fict-i18n.config.ts",
     "playwright.config.ts",
     "vite.pages.config.ts",
     "vitest.config.ts",
