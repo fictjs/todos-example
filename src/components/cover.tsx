@@ -1,7 +1,9 @@
+import { useTranslations } from '@fictjs/i18n'
 import { createSignal } from 'fict/advanced'
 import { Check, ChevronLeft, ChevronRight, Image, Pencil, X } from 'lucide'
 import type { Planner } from '~/lib/planner'
-import { covers, formatDay, shiftDay, type Cover } from '~/lib/tasks'
+import { useDayLabels } from '~/lib/i18n'
+import { covers, shiftDay, type Cover } from '~/lib/tasks'
 import { Icon } from './icon'
 import { DatePicker } from './pickers'
 import { ToolButton } from './tool-button'
@@ -20,18 +22,18 @@ import { Progress } from './ui/progress'
 import { RadioGroup, RadioGroupItem } from './ui/radio-group'
 
 export function CoverChoices(props: { current: Cover; choose: (value: Cover) => void }) {
-  const options = Object.keys(covers) as Cover[]
+  const t = useTranslations()
   const current = () => props.current
   const choose = (value: string) => props.choose(value as Cover)
   return (
-    <RadioGroup class="cover-grid" aria-label="清单封面" value={current} onValueChange={choose}>
-      {options.map((theme) => (
+    <RadioGroup class="cover-grid" aria-label={t('cover')} value={current} onValueChange={choose}>
+      {covers.map((theme) => (
         <RadioGroupItem
           key={theme}
           value={theme}
           data-cover={theme}
-          title={covers[theme]}
-          aria-label={covers[theme]}
+          title={t(theme)}
+          aria-label={t(theme)}
         >
           <Icon icon={Check} size={14} stroke={2.8} />
         </RadioGroupItem>
@@ -41,7 +43,9 @@ export function CoverChoices(props: { current: Cover; choose: (value: Cover) => 
 }
 
 export function CoverBanner({ app }: { app: Planner }) {
+  const t = useTranslations()
   const open = createSignal(false)
+  const { date } = useDayLabels()
   const completed = () => app.done().length
   const total = () => app.visible().length || 1
   const choose = (theme: Cover) => {
@@ -60,7 +64,7 @@ export function CoverBanner({ app }: { app: Planner }) {
           <h1 title={app.heading()}>{app.heading()}</h1>
           {!app.searching() && currentList() && (
             <ToolButton
-              label="编辑清单"
+              label={t('editList')}
               icon={Pencil}
               size={17}
               onClick={() => app.editor({ kind: 'list', list: currentList()! })}
@@ -70,49 +74,48 @@ export function CoverBanner({ app }: { app: Planner }) {
         {app.searching() ? (
           <div class="date-row">
             <span>“{app.query().trim()}”</span>
-            <ToolButton icon={X} label="退出搜索" size={16} onClick={() => app.search('')} />
+            <ToolButton icon={X} label={t('exitSearch')} size={16} onClick={() => app.search('')} />
           </div>
         ) : app.view() === 'day' ? (
-          <ButtonGroup class="date-row" attached={false} aria-label="切换日期">
+          <ButtonGroup class="date-row" attached={false} aria-label={t('changeDay')}>
             <DatePicker mode="navigate" day={app.day()} today={app.today()} onDay={navigate} />
             <ToolButton
-              label="前一天"
+              label={t('previousDay')}
               icon={ChevronLeft}
               size={16}
               onClick={() => navigate(shiftDay(app.day(), -1))}
             />
             <ToolButton
-              label="后一天"
+              label={t('nextDay')}
               icon={ChevronRight}
               size={16}
               onClick={() => navigate(shiftDay(app.day(), 1))}
             />
             {app.day() !== app.today() && (
               <Button variant="ghost" type="button" class="back-today" onClick={() => app.date('')}>
-                今天
+                {t('today')}
               </Button>
             )}
           </ButtonGroup>
         ) : (
           <div class="date-row">
             {app.view() === 'upcoming'
-              ? formatDay(app.today(), app.today()) +
-                ' 至 ' +
-                formatDay(shiftDay(app.today(), 6), app.today())
-              : formatDay(app.today(), app.today(), true)}
+              ? t('range', {
+                  start: date(app.today(), app.today()),
+                  end: date(shiftDay(app.today(), 6), app.today()),
+                })
+              : date(app.today(), app.today(), true)}
           </div>
         )}
         <div class="progress-line">
           <Progress
-            aria-label="任务进度"
+            aria-label={t('progress')}
             class="progress-track"
             indicatorClass="progress-fill"
             value={completed}
             max={total}
           />
-          <span>
-            {app.done().length} / {app.visible().length} 已完成
-          </span>
+          <span>{t('progressLabel', { done: app.done().length, total: app.visible().length })}</span>
         </div>
       </CardContent>
       <Popover open={open} onOpenChange={open}>
@@ -121,8 +124,8 @@ export function CoverBanner({ app }: { app: Planner }) {
             type="button"
             variant="ghost"
             class="icon-button change-cover"
-            aria-label="更换封面"
-            title="更换封面"
+            aria-label={t('changeCover')}
+            title={t('changeCover')}
           >
             <Icon icon={Image} size={17} />
           </Button>
@@ -130,13 +133,13 @@ export function CoverBanner({ app }: { app: Planner }) {
         <PopoverPortal>
           <PopoverContent
             class="floating cover-popup"
-            aria-label="更换封面"
+            aria-label={t('changeCover')}
             align="end"
             sideOffset={7}
             collisionPadding={10}
           >
             <PopoverHeader>
-              <PopoverTitle class="popup-label">更换封面</PopoverTitle>
+              <PopoverTitle class="popup-label">{t('changeCover')}</PopoverTitle>
             </PopoverHeader>
             <CoverChoices current={app.space().cover} choose={choose} />
           </PopoverContent>

@@ -1,4 +1,7 @@
-import { onDestroy, onMount } from 'fict'
+import { I18nProvider, useTranslations } from '@fictjs/i18n'
+import { useDocumentLocale } from '@fictjs/i18n/browser'
+import { createDayflowI18n } from '~/lib/i18n'
+import { createEffect, onDestroy, onMount } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Menu, Search } from 'lucide'
 import { isMobile, subscribeIsMobile } from '~/lib/hooks/is-mobile'
@@ -18,6 +21,7 @@ import { TooltipProvider } from '~/components/ui/tooltip'
 export const route = { ssr: false }
 
 function MobileNavigation({ app }: { app: Planner }) {
+  const t = useTranslations()
   let searchTrigger: HTMLElement | null = null
   const openSearch = (event: MouseEvent) => {
     searchTrigger = event.currentTarget as HTMLElement
@@ -38,7 +42,7 @@ function MobileNavigation({ app }: { app: Planner }) {
             class="icon-button"
             type="button"
             id="sidebar-trigger"
-            aria-label="打开侧栏"
+            aria-label={t('openSidebar')}
           >
             <Icon icon={Menu} size={22} />
           </Button>
@@ -49,15 +53,15 @@ function MobileNavigation({ app }: { app: Planner }) {
           size="icon"
           type="button"
           class="icon-button"
-          aria-label="打开搜索"
+          aria-label={t('openSearch')}
           onClick={openSearch}
         >
           <Icon icon={Search} size={21} />
         </Button>
       </header>
       <SheetContent onCloseAutoFocus={close} side="left" class="nav-sheet" aria-modal="true">
-        <SheetTitle class="sr-only">任务导航</SheetTitle>
-        <SheetDescription class="sr-only">搜索任务、切换清单或编辑个人设置</SheetDescription>
+        <SheetTitle class="sr-only">{t('navTitle')}</SheetTitle>
+        <SheetDescription class="sr-only">{t('navDescription')}</SheetDescription>
         <Navigation app={app} mobile />
       </SheetContent>
     </Sheet>
@@ -65,7 +69,8 @@ function MobileNavigation({ app }: { app: Planner }) {
 }
 
 function Workspace() {
-  const app = createPlanner(useToast())
+  const t = useTranslations()
+  const app = createPlanner(useToast(), t)
   const mobile = createSignal(isMobile(narrowScreen))
   const unsubscribe = subscribeIsMobile((value) => {
     if (!value) app.sidebar(false)
@@ -90,7 +95,7 @@ function Workspace() {
       <main>
         {!app.writable() && (
           <Alert class="warning">
-            <AlertDescription>本地存储不可用，当前改动仅保留到关闭或刷新页面。</AlertDescription>
+            <AlertDescription>{t('storageWarning')}</AlertDescription>
           </Alert>
         )}
         <CoverBanner app={app} />
@@ -102,13 +107,28 @@ function Workspace() {
   )
 }
 
-export default function HomePage() {
+function Dayflow() {
+  const t = useTranslations()
+  useDocumentLocale()
+  createEffect(() => {
+    document.title = t('pageTitle')
+  })
   return (
     <ToastProvider>
       <TooltipProvider delayDuration={450}>
         <Workspace />
       </TooltipProvider>
-      <ToastViewport aria-label="任务通知" />
+      <ToastViewport aria-label={t('notifications')} />
     </ToastProvider>
+  )
+}
+
+export default function HomePage() {
+  const i18n = createDayflowI18n()
+  onDestroy(() => i18n.dispose())
+  return (
+    <I18nProvider value={i18n}>
+      <Dayflow />
+    </I18nProvider>
   )
 }

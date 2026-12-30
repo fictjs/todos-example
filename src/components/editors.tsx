@@ -1,3 +1,4 @@
+import { useTranslations } from '@fictjs/i18n'
 import { $state, untrack } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { Check, Trash2 } from 'lucide'
@@ -48,16 +49,17 @@ function formValues(event: Event) {
 }
 
 function Actions(props: { app: Planner; label: string; remove?: () => void }) {
+  const t = useTranslations()
   return (
     <DialogFooter class="actions">
       {props.remove && (
         <Button variant="ghost" type="button" class="text-button danger" onClick={props.remove}>
           <Icon icon={Trash2} size={16} />
-          删除
+          {t('delete')}
         </Button>
       )}
       <Button variant="ghost" type="button" onClick={() => props.app.editor(null)}>
-        取消
+        {t('cancel')}
       </Button>
       <Button type="submit" class="primary">
         {props.label}
@@ -67,6 +69,7 @@ function Actions(props: { app: Planner; label: string; remove?: () => void }) {
 }
 
 function TaskForm({ app, task }: { app: Planner; task: Task }) {
+  const t = useTranslations()
   const day = createSignal(task.day)
   const time = createSignal(task.time)
   const list = createSignal(task.listId)
@@ -77,11 +80,11 @@ function TaskForm({ app, task }: { app: Planner; task: Task }) {
   function save(event: Event) {
     const get = formValues(event)
     if (!get('title')) {
-      error = '请填写任务名称'
+      error = t('missingTitle')
       return
     }
     if (!validSchedule(day(), time())) {
-      error = '请检查日期和时间'
+      error = t('invalidSchedule')
       return
     }
     app.saveTask({
@@ -96,44 +99,44 @@ function TaskForm({ app, task }: { app: Planner; task: Task }) {
   }
   return (
     <Form onSubmit={save} class="editor">
-      <DialogTitle>{task.id ? '编辑任务' : '添加任务'}</DialogTitle>
-      <DialogDescription class="sr-only">填写任务的名称、备注、日期和所属清单</DialogDescription>
+      <DialogTitle>{task.id ? t('editTask') : t('addTask')}</DialogTitle>
+      <DialogDescription class="sr-only">{t('taskHint')}</DialogDescription>
       <Field>
-        <FieldLabel for="task-title">任务名称</FieldLabel>
+        <FieldLabel for="task-title">{t('taskName')}</FieldLabel>
         <Input
           id="task-title"
           name="title"
           value={task.title}
           maxLength={160}
-          placeholder="准备做些什么？"
+          placeholder={t('namePlaceholder')}
           required
           autoComplete="off"
         />
       </Field>
       <Field>
-        <FieldLabel for="task-notes">备注</FieldLabel>
+        <FieldLabel for="task-notes">{t('notes')}</FieldLabel>
         <Textarea
           id="task-notes"
           name="notes"
           value={task.notes}
           maxLength={4000}
           rows={3}
-          placeholder="补充一些细节…"
+          placeholder={t('notesPlaceholder')}
         />
       </Field>
       <FieldGroup class="field-row">
         <FieldSet>
-          <FieldLegend variant="label">日期</FieldLegend>
+          <FieldLegend variant="label">{t('date')}</FieldLegend>
           <DatePicker mode="editor" today={app.today()} day={day()} onDay={day} />
         </FieldSet>
         <FieldSet>
-          <FieldLegend variant="label">时间</FieldLegend>
+          <FieldLegend variant="label">{t('time')}</FieldLegend>
           <TimePicker time={time()} onChange={time} />
         </FieldSet>
       </FieldGroup>
       <FieldGroup class="field-row">
         <FieldSet>
-          <FieldLegend variant="label">所属清单</FieldLegend>
+          <FieldLegend variant="label">{t('taskList')}</FieldLegend>
           <ListPicker lists={app.lists()} id={list()} onChange={list} />
         </FieldSet>
         <Priority labeled active={important()} onChange={important} />
@@ -141,7 +144,7 @@ function TaskForm({ app, task }: { app: Planner; task: Task }) {
       {error && <FieldError role="alert">{error}</FieldError>}
       <Actions
         app={app}
-        label={task.id ? '保存修改' : '添加任务'}
+        label={task.id ? t('save') : t('addTask')}
         remove={task.id ? remove : undefined}
       />
     </Form>
@@ -149,26 +152,26 @@ function TaskForm({ app, task }: { app: Planner; task: Task }) {
 }
 
 function ListForm({ app, list }: { app: Planner; list: TaskList }) {
+  const t = useTranslations()
   const color = createSignal<Color>(list.color)
   let error = $state('')
-  const choices = Object.keys(colors) as Color[]
   const remove = () => app.removeList(list)
   function save(event: Event) {
     const name = formValues(event)('name')
-    if (!name) error = '请填写清单名称'
-    else if (app.lists().some((l) => l.id !== list.id && l.name === name)) error = '已有同名清单'
+    if (!name) error = t('missingList')
+    else if (app.lists().some((l) => l.id !== list.id && l.name === name)) error = t('duplicateList')
     else app.saveList({ id: list.id, name, color: color() })
   }
   return (
     <Form onSubmit={save} class="editor">
-      <DialogTitle>{list.id ? '编辑清单' : '新建清单'}</DialogTitle>
-      <DialogDescription class="sr-only">设置清单名称和标识颜色</DialogDescription>
+      <DialogTitle>{list.id ? t('editList') : t('newList')}</DialogTitle>
+      <DialogDescription class="sr-only">{t('listHint')}</DialogDescription>
       <Field>
-        <FieldLabel for="list-name">清单名称</FieldLabel>
+        <FieldLabel for="list-name">{t('listName')}</FieldLabel>
         <Input
           id="list-name"
           name="name"
-          placeholder="例如，旅行计划"
+          placeholder={t('listPlaceholder')}
           value={list.name}
           autoComplete="off"
           required
@@ -176,21 +179,21 @@ function ListForm({ app, list }: { app: Planner; list: TaskList }) {
         />
       </Field>
       <FieldSet>
-        <FieldLegend variant="label">清单颜色</FieldLegend>
+        <FieldLegend variant="label">{t('listColor')}</FieldLegend>
         <RadioGroup
           class="swatches"
-          aria-label="清单颜色"
+          aria-label={t('listColor')}
           value={color}
           onValueChange={color}
           orientation="horizontal"
         >
-          {choices.map((value) => (
+          {colors.map((value) => (
             <RadioGroupItem
               key={value}
               data-color={value}
-              title={colors[value]}
+              title={t(value)}
               value={value}
-              aria-label={colors[value]}
+              aria-label={t(value)}
             >
               <Icon icon={Check} size={16} stroke={3} />
             </RadioGroupItem>
@@ -198,12 +201,10 @@ function ListForm({ app, list }: { app: Planner; list: TaskList }) {
         </RadioGroup>
       </FieldSet>
       {error && <FieldError role="alert">{error}</FieldError>}
-      {list.id && (
-        <FieldDescription class="note">删除清单后，里面的任务会保留在「未分类」中。</FieldDescription>
-      )}
+      {list.id && <FieldDescription class="note">{t('deleteListHint')}</FieldDescription>}
       <Actions
         app={app}
-        label={list.id ? '保存修改' : '创建清单'}
+        label={list.id ? t('save') : t('createList')}
         remove={list.id ? remove : undefined}
       />
     </Form>
@@ -211,19 +212,20 @@ function ListForm({ app, list }: { app: Planner; list: TaskList }) {
 }
 
 function ProfileForm({ app }: { app: Planner }) {
+  const t = useTranslations()
   const theme = createSignal(app.space().cover)
   let error = $state('')
   function save(event: Event) {
     const name = formValues(event)('name')
-    if (!name) error = '请填写昵称'
+    if (!name) error = t('missingName')
     else app.profile(name, theme())
   }
   return (
     <Form class="editor" onSubmit={save}>
-      <DialogTitle>个人设置</DialogTitle>
-      <DialogDescription class="note">你的任务和偏好保存在当前浏览器中。</DialogDescription>
+      <DialogTitle>{t('profile')}</DialogTitle>
+      <DialogDescription class="note">{t('profileHint')}</DialogDescription>
       <Field>
-        <FieldLabel for="profile-name">昵称</FieldLabel>
+        <FieldLabel for="profile-name">{t('nickname')}</FieldLabel>
         <Input
           id="profile-name"
           name="name"
@@ -234,16 +236,17 @@ function ProfileForm({ app }: { app: Planner }) {
         />
       </Field>
       <FieldSet>
-        <FieldLegend variant="label">清单封面</FieldLegend>
+        <FieldLegend variant="label">{t('cover')}</FieldLegend>
         <CoverChoices current={theme()} choose={theme} />
       </FieldSet>
       {error && <FieldError role="alert">{error}</FieldError>}
-      <Actions app={app} label="保存设置" />
+      <Actions app={app} label={t('saveSettings')} />
     </Form>
   )
 }
 
 export function EditorDialog({ app }: { app: Planner }) {
+  const t = useTranslations()
   const item = untrack(() => app.editor())
   if (!item) return null
   const menu = document.activeElement?.closest('[role="menu"]')
@@ -286,19 +289,19 @@ export function EditorDialog({ app }: { app: Planner }) {
             onCloseAutoFocus={restore}
           >
             <AlertDialogHeader>
-              <AlertDialogTitle>清空已完成的任务？</AlertDialogTitle>
+              <AlertDialogTitle>{t('clearTitle')}</AlertDialogTitle>
               <AlertDialogDescription class="note">
-                将删除当前视图中的 {item.ids.size} 项已完成任务，其他任务会保留。
+                {t('clearDescription', { count: item.ids.size })}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter class="actions">
-              <AlertDialogCancel>取消</AlertDialogCancel>
+              <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
               <AlertDialogAction
                 variant="destructive"
                 class="primary destructive"
                 onClick={() => app.removeTasks(item.ids)}
               >
-                确认清空
+                {t('confirmClear')}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

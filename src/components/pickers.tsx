@@ -1,8 +1,10 @@
+import { useI18n, useTranslations } from '@fictjs/i18n'
 import { onDestroy } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock3, List, X } from 'lucide'
 import { isMobile, subscribeIsMobile } from '~/lib/hooks/is-mobile'
-import { dayKey, dayTitle, formatDay, shiftDay, type TaskList } from '~/lib/tasks'
+import { useDayLabels } from '~/lib/i18n'
+import { dayKey, shiftDay, type TaskList } from '~/lib/tasks'
 import { focusChoice } from './choice-focus'
 import { Icon } from './icon'
 import { Button } from './ui/button'
@@ -39,6 +41,7 @@ function TimeUnit(props: {
   choices: string[]
   onChange: (value: string) => void
 }) {
+  const t = useTranslations()
   const open = createSignal(false)
   const current = () => props.value
   return (
@@ -46,7 +49,7 @@ function TimeUnit(props: {
       <SelectTrigger
         title={props.label}
         class="picker-trigger time-unit"
-        aria-label={props.label + '，' + (props.value || '未设置')}
+        aria-label={t('fieldValue', { field: props.label, value: props.value || t('unset') })}
       >
         <span>{props.value || '--'}</span>
         <Icon icon={ChevronDown} size={13} />
@@ -72,21 +75,22 @@ function TimeUnit(props: {
 }
 
 export function TimePicker(props: { time: string; onChange: (value: string) => void }) {
+  const t = useTranslations()
   const hour = () => props.time.slice(0, 2)
   const minute = () => props.time.slice(3)
   const setHour = (value: string) => props.onChange(value + ':' + (minute() || '00'))
   const setMinute = (value: string) => props.onChange((hour() || '00') + ':' + value)
   return (
-    <div class="time-fields" role="group" aria-label="时间">
-      <TimeUnit label="小时" value={hour()} choices={hours} onChange={setHour} />
+    <div class="time-fields" role="group" aria-label={t('time')}>
+      <TimeUnit label={t('hour')} value={hour()} choices={hours} onChange={setHour} />
       <span aria-hidden="true">:</span>
-      <TimeUnit label="分钟" value={minute()} choices={minutes} onChange={setMinute} />
+      <TimeUnit label={t('minute')} value={minute()} choices={minutes} onChange={setMinute} />
       <Button
         type="button"
         variant="ghost"
         size="icon-sm"
-        aria-label="清除时间"
-        title="清除时间"
+        aria-label={t('clearTime')}
+        title={t('clearTime')}
         class="icon-button remove-time"
         disabled={!props.time}
         onClick={() => props.onChange('')}
@@ -122,6 +126,8 @@ export function keepPickerOpen(event: Event) {
 }
 
 export function DatePicker(props: DatePickerProps) {
+  const { t, locale } = useI18n()
+  const { date, dayTitle } = useDayLabels()
   const smallScreen = '(max-width: 760px), (max-height: 680px)'
   const drawer = createSignal(isMobile(smallScreen))
   onDestroy(subscribeIsMobile(drawer, smallScreen))
@@ -130,15 +136,19 @@ export function DatePicker(props: DatePickerProps) {
   const selected = () => (props.day ? localDate(props.day) : null)
   const quick = props.mode === 'quick'
   const navigating = props.mode === 'navigate'
-  const title = navigating ? '跳转到日期' : quick ? '设置日期和时间' : '日期'
+  const title = () => (navigating ? t('jump') : quick ? t('schedule') : t('date'))
   const label = () => {
-    if (!props.day) return '无日期'
+    if (!props.day) return t('noDate')
     if (quick) return dayTitle(props.day, props.today)
-    return formatDay(props.day, props.today, navigating)
+    return date(props.day, props.today, navigating)
   }
   const shortLabel = () => {
     const value = label()
-    return quick && value.includes('年') && drawer() ? props.day.split('-').map(Number).join('/') : value
+    if (!quick || !props.day || !drawer() || props.day.slice(0, 4) === props.today.slice(0, 4))
+      return value
+    return locale() === 'zh-CN'
+      ? props.day.split('-').map(Number).join('/')
+      : localDate(props.day).toLocaleDateString('en-US')
   }
   const display = () => shortLabel() + (props.time ? ' ' + props.time : '')
   const toggle = (value: boolean) => {
@@ -155,8 +165,8 @@ export function DatePicker(props: DatePickerProps) {
     <Button
       type="button"
       variant="ghost"
-      title={title}
-      aria-label={title + '，' + display()}
+      title={title()}
+      aria-label={t('fieldValue', { field: title(), value: display() })}
       class={quick ? 'quick-chip date-chip' : navigating ? 'navigate-date' : 'picker-trigger date-field'}
     >
       {!navigating && <Icon icon={CalendarDays} size={17} />}
@@ -167,14 +177,14 @@ export function DatePicker(props: DatePickerProps) {
   )
   const panel = () => (
     <>
-      <ButtonGroup attached={false} class="day-presets" aria-label="常用日期">
+      <ButtonGroup attached={false} class="day-presets" aria-label={t('presets')}>
         <Button
           type="button"
           variant="ghost"
           aria-pressed={props.day === props.today}
           onClick={() => pick(props.today)}
         >
-          今天
+          {t('today')}
         </Button>
         <Button
           type="button"
@@ -182,22 +192,22 @@ export function DatePicker(props: DatePickerProps) {
           aria-pressed={props.day === shiftDay(props.today, 1)}
           onClick={() => pick(shiftDay(props.today, 1))}
         >
-          明天
+          {t('tomorrow')}
         </Button>
         {navigating ? (
           <Button type="button" variant="ghost" onClick={() => pick(shiftDay(props.today, 7))}>
-            一周后
+            {t('nextWeek')}
           </Button>
         ) : (
           <Button type="button" variant="ghost" aria-pressed={!props.day} onClick={() => pick('')}>
-            无日期
+            {t('noDate')}
           </Button>
         )}
       </ButtonGroup>
       <Calendar
         disabled={outsideCalendar}
         class="date-calendar"
-        locale="zh-CN"
+        locale={locale}
         weekStartsOn={1}
         value={selected}
         month={month}
@@ -206,20 +216,20 @@ export function DatePicker(props: DatePickerProps) {
       >
         <CalendarHeader>
           <CalendarPrevButton
-            aria-label="上个月"
+            aria-label={t('prevMonth')}
             disabled={month().getFullYear() === 1 && month().getMonth() === 0}
           >
             <Icon icon={ChevronLeft} size={16} />
           </CalendarPrevButton>
           <CalendarTitle aria-live="polite" />
           <CalendarNextButton
-            aria-label="下个月"
+            aria-label={t('nextMonth')}
             disabled={month().getFullYear() === 9999 && month().getMonth() === 11}
           >
             <Icon icon={ChevronRight} size={16} />
           </CalendarNextButton>
         </CalendarHeader>
-        <CalendarGrid aria-label="选择日期" />
+        <CalendarGrid aria-label={t('chooseDate')} />
       </Calendar>
       {props.onTime && (
         <>
@@ -227,11 +237,11 @@ export function DatePicker(props: DatePickerProps) {
           <div class="schedule-actions">
             <span class="time-caption">
               <Icon icon={Clock3} size={15} />
-              时间
+              {t('time')}
             </span>
             <TimePicker time={props.time || ''} onChange={props.onTime} />
             <Button type="button" class="primary" size="sm" onClick={() => open(false)}>
-              确定
+              {t('confirm')}
             </Button>
           </div>
         </>
@@ -250,15 +260,15 @@ export function DatePicker(props: DatePickerProps) {
               onInteractOutside={keepPickerOpen}
             >
               <DrawerHeader class="date-heading">
-                <DrawerTitle>{title}</DrawerTitle>
-                <DrawerDescription class="sr-only">选择任务日期或使用常用日期</DrawerDescription>
+                <DrawerTitle>{title()}</DrawerTitle>
+                <DrawerDescription class="sr-only">{t('dateHint')}</DrawerDescription>
                 <DrawerClose asChild>
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon-sm"
                     class="icon-button"
-                    aria-label="关闭日期面板"
+                    aria-label={t('closeDate')}
                   >
                     <Icon icon={X} size={18} />
                   </Button>
@@ -278,7 +288,7 @@ export function DatePicker(props: DatePickerProps) {
               sideOffset={8}
               align={quick ? 'end' : 'start'}
               collisionPadding={10}
-              aria-label={title}
+              aria-label={title()}
             >
               {panel()}
             </PopoverContent>
@@ -296,17 +306,18 @@ export function ListPicker(props: {
   compact?: boolean
   onChange: (id: string) => void
 }) {
+  const t = useTranslations()
   const open = createSignal(false)
   const list = () => props.lists.find((item) => item.id === props.id)
   const value = () => list()?.id || none
   const choose = (id: string) => props.onChange(id === none ? '' : id)
-  const title = props.compact ? '选择清单' : '所属清单'
+  const title = () => (props.compact ? t('chooseList') : t('taskList'))
   return (
     <Select open={open} onOpenChange={open} value={value} onValueChange={choose}>
       <SelectTrigger
         class={props.compact ? 'quick-chip list-chip' : 'picker-trigger list-field'}
-        title={title}
-        aria-label={title + '，' + (list()?.name || '未分类')}
+        title={title()}
+        aria-label={t('fieldValue', { field: title(), value: list()?.name || t('unlisted') })}
       >
         {list() ? (
           <span class="marker" data-color={list()?.color}>
@@ -315,11 +326,11 @@ export function ListPicker(props: {
         ) : (
           <Icon icon={List} size={17} />
         )}
-        <span class="list-name">{list()?.name || (props.compact ? '清单' : '未分类')}</span>
+        <span class="list-name">{list()?.name || (props.compact ? t('list') : t('unlisted'))}</span>
         {!props.compact && <Icon icon={ChevronDown} size={14} />}
       </SelectTrigger>
       <SelectContent
-        regionLabel={title}
+        regionLabel={title()}
         open={open}
         onOpenAutoFocus={focusChoice}
         class="choice-panel list-choices"
@@ -331,7 +342,7 @@ export function ListPicker(props: {
         <SelectItem value={none}>
           <span class="list-option">
             <Icon icon={List} size={16} />
-            未分类
+            {t('unlisted')}
           </span>
         </SelectItem>
         {props.lists.map((item) => (

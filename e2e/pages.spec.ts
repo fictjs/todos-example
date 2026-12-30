@@ -13,9 +13,9 @@ test('serves the app and its assets inside the Pages project path without a Kit 
   })
 
   await page.goto('./')
-  await expect(page.getByRole('heading', { name: '我的一天' })).toBeVisible()
-  await page.getByRole('button', { name: '更换封面' }).click()
-  await page.getByRole('radio', { name: '暮色降临' }).click()
+  await expect(page.getByRole('heading', { name: 'My Day' })).toBeVisible()
+  await page.getByRole('button', { name: 'Change cover' }).click()
+  await page.getByRole('radio', { name: 'Dusk' }).click()
   await expect(page.locator('.hero')).toHaveCSS('background-image', /lake\.svg#dusk/)
   await page.evaluate(() => document.fonts.ready.then(() => undefined))
 

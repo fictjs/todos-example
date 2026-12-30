@@ -1,3 +1,4 @@
+import { useTranslations } from '@fictjs/i18n'
 import type { FictNode } from 'fict'
 import {
   AlignLeft,
@@ -19,7 +20,8 @@ import {
   type IconNode,
 } from 'lucide'
 import type { Planner } from '~/lib/planner'
-import { dayTitle, shiftDay, type Filter, type Sort, type Task } from '~/lib/tasks'
+import { useDayLabels } from '~/lib/i18n'
+import { shiftDay, type Filter, type Sort, type Task } from '~/lib/tasks'
 import { focusChoice } from './choice-focus'
 import { Icon } from './icon'
 import { Priority } from './priority'
@@ -41,16 +43,18 @@ import {
 import { Empty, EmptyAction, EmptyDescription, EmptyHeader, EmptyMedia } from './ui/empty'
 import { Item, ItemGroup } from './ui/item'
 
-const orders: [Sort, string][] = [
-  ['manual', '默认顺序'],
-  ['date', '日期和时间'],
-  ['important', '重要优先'],
+type Choice =
+  'manual' | 'byDate' | 'importantFirst' | 'allFilter' | 'importantOnly' | 'timed' | 'unlisted'
+const orders: [Sort, Choice][] = [
+  ['manual', 'manual'],
+  ['date', 'byDate'],
+  ['important', 'importantFirst'],
 ]
-const filters: [Filter, string][] = [
-  ['any', '所有任务'],
-  ['important', '仅重要任务'],
-  ['timed', '已设置时间'],
-  ['unlisted', '未分类'],
+const filters: [Filter, Choice][] = [
+  ['any', 'allFilter'],
+  ['important', 'importantOnly'],
+  ['timed', 'timed'],
+  ['unlisted', 'unlisted'],
 ]
 
 function ViewMenu(props: {
@@ -59,9 +63,10 @@ function ViewMenu(props: {
   icon: IconNode
   value: () => string
   onChange: (value: string) => void
-  choices: [string, string][]
+  choices: [string, Choice][]
   children?: FictNode
 }) {
+  const t = useTranslations()
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
@@ -89,7 +94,7 @@ function ViewMenu(props: {
             <DropdownMenuRadioGroup value={props.value} onValueChange={props.onChange}>
               {props.choices.map(([value, name]) => (
                 <DropdownMenuRadioItem key={value} value={value}>
-                  {name}
+                  {t(name)}
                   <Icon icon={Check} size={15} stroke={2.4} />
                 </DropdownMenuRadioItem>
               ))}
@@ -103,23 +108,26 @@ function ViewMenu(props: {
 }
 
 function SortFilter({ app }: { app: Planner }) {
-  const label = () =>
-    filters.find(([key]) => key === app.filter())?.[1] || app.getList(app.filter().slice(5))?.name
+  const t = useTranslations()
+  const label = () => {
+    const choice = filters.find(([key]) => key === app.filter())
+    return choice ? t(choice[1]) : app.getList(app.filter().slice(5))?.name || ''
+  }
   const setSort = (value: string) => app.sort(value as Sort)
   const setFilter = (value: string) => app.filter(value as Filter)
   return (
     <div class="list-actions">
       <ViewMenu
-        title="排序"
-        label="排序方式"
+        title={t('sort')}
+        label={t('sortBy')}
         icon={ArrowDownUp}
         value={app.sort}
         onChange={setSort}
         choices={orders}
       />
       <ViewMenu
-        title="筛选"
-        label="筛选任务"
+        title={t('filter')}
+        label={t('filterTasks')}
         icon={SlidersHorizontal}
         value={app.filter}
         onChange={setFilter}
@@ -128,7 +136,7 @@ function SortFilter({ app }: { app: Planner }) {
         {(!app.selectedList() || app.searching()) && app.lists().length > 0 && (
           <>
             <DropdownMenuSeparator />
-            <DropdownMenuLabel>按清单</DropdownMenuLabel>
+            <DropdownMenuLabel>{t('byList')}</DropdownMenuLabel>
             {app.lists().map((list) => (
               <DropdownMenuRadioItem key={list.id} value={'list:' + list.id}>
                 <span class="list-option">
@@ -149,8 +157,8 @@ function SortFilter({ app }: { app: Planner }) {
           size="xs"
           type="button"
           class="filter-tag"
-          title="清除筛选"
-          aria-label={label() + '，清除筛选'}
+          title={t('clearFilter')}
+          aria-label={t('removeFilter', { name: label() })}
           onClick={() => app.filter('any')}
         >
           <span>{label()}</span>
@@ -162,6 +170,8 @@ function SortFilter({ app }: { app: Planner }) {
 }
 
 function TaskRow({ app, task }: { app: Planner; task: Task }) {
+  const t = useTranslations()
+  const { dayTitle } = useDayLabels()
   const checked = () => task.done
   const list = () => app.getList(task.listId)
   const edit = () => app.editor({ kind: 'task', task })
@@ -190,10 +200,13 @@ function TaskRow({ app, task }: { app: Planner; task: Task }) {
     followRow(event)
     const next = movedDay()
     app.updateTask(task, { day: next })
-    app.notify('已移至' + dayTitle(next, app.today()))
+    app.notify(t('moved', { day: dayTitle(next, app.today()) }))
   }
-  const duplicate = () =>
-    app.saveTask({ ...task, id: '', title: task.title.slice(0, 156) + '（副本）', done: false })
+  const duplicate = () => {
+    const limit = 160 - t('copyTitle', { name: '' }).length
+    const name = task.title.slice(0, limit).replace(/[\uD800-\uDBFF]$/, '')
+    app.saveTask({ ...task, id: '', title: t('copyTitle', { name }), done: false })
+  }
   const remove = (event: Event) => {
     followRow(event)
     app.removeTasks(new Set([task.id]))
@@ -213,7 +226,7 @@ function TaskRow({ app, task }: { app: Planner; task: Task }) {
         type="button"
         class="task-detail"
         onClick={edit}
-        title={task.notes || '编辑任务'}
+        title={task.notes || t('editTask')}
       >
         <span class="task-text">
           <span>{task.title}</span>
@@ -244,14 +257,14 @@ function TaskRow({ app, task }: { app: Planner; task: Task }) {
             variant="ghost"
             size="icon-sm"
             class="icon-button more"
-            aria-label="更多操作"
-            title="更多操作"
+            aria-label={t('more')}
+            title={t('more')}
           >
             <Icon icon={Ellipsis} size={19} stroke={2.4} />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuPortal>
-          <div class="contents" role="region" aria-label={task.title + '的操作'}>
+          <div class="contents" role="region" aria-label={t('actions', { name: task.title })}>
             <DropdownMenuContent
               onOpenAutoFocus={focusChoice}
               class="floating options"
@@ -261,20 +274,20 @@ function TaskRow({ app, task }: { app: Planner; task: Task }) {
             >
               <DropdownMenuItem onSelect={edit}>
                 <Icon icon={Pencil} size={16} />
-                编辑任务
+                {t('editTask')}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={move}>
                 <Icon icon={CalendarArrowUp} size={16} />
-                移至{dayTitle(movedDay(), app.today())}
+                {t('move', { day: dayTitle(movedDay(), app.today()) })}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={duplicate}>
                 <Icon icon={CopyPlus} size={16} />
-                复制任务
+                {t('copy')}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem class="danger" onSelect={remove}>
                 <Icon icon={Trash2} size={16} />
-                删除任务
+                {t('deleteTask')}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </div>
@@ -285,6 +298,7 @@ function TaskRow({ app, task }: { app: Planner; task: Task }) {
 }
 
 function EmptyTasks({ app }: { app: Planner }) {
+  const t = useTranslations()
   const filtered = () => app.searching() || app.filter() !== 'any'
   const finished = () => app.done().length > 0
   return (
@@ -299,12 +313,12 @@ function EmptyTasks({ app }: { app: Planner }) {
         </EmptyMedia>
         <EmptyDescription>
           {filtered()
-            ? '没有匹配的任务'
+            ? t('noMatch')
             : finished()
-              ? '全部完成，享受一下空闲时光吧'
+              ? t('finished')
               : app.onlyDone()
-                ? '还没有已完成的任务'
-                : '这里还没有任务'}
+                ? t('noCompleted')
+                : t('empty')}
         </EmptyDescription>
       </EmptyHeader>
       {filtered() && (
@@ -317,7 +331,7 @@ function EmptyTasks({ app }: { app: Planner }) {
             onClick={() => app.search('')}
           >
             <Icon icon={ListFilter} size={16} />
-            清除搜索和筛选
+            {t('resetSearch')}
           </Button>
         </EmptyAction>
       )}
@@ -326,6 +340,7 @@ function EmptyTasks({ app }: { app: Planner }) {
 }
 
 function TaskSection({ app, completed }: { app: Planner; completed: boolean }) {
+  const t = useTranslations()
   const tasks = () => (completed ? app.done() : app.active())
   const expanded = () => !(completed ? app.hideDone() : app.folded())
   const toggle = (open: boolean) => (completed ? app.hideDone(!open) : app.folded(!open))
@@ -333,7 +348,7 @@ function TaskSection({ app, completed }: { app: Planner; completed: boolean }) {
   const showEmpty = () => completed || !app.done().length || (!app.searching() && app.filter() === 'any')
   return (
     <section
-      aria-label={completed ? '已完成任务' : '待办任务'}
+      aria-label={completed ? t('completedTasks') : t('todo')}
       class={completed && !app.onlyDone() ? 'finished' : ''}
     >
       <Collapsible open={expanded} onOpenChange={toggle}>
@@ -341,7 +356,7 @@ function TaskSection({ app, completed }: { app: Planner; completed: boolean }) {
           <h2>
             <CollapsibleTrigger class="toggle-section">
               <Icon icon={ChevronDown} size={17} stroke={2.25} />
-              {completed ? '已完成' : '待办任务'}
+              {completed ? t('done') : t('todo')}
               <Badge variant="secondary">{tasks().length}</Badge>
             </CollapsibleTrigger>
           </h2>
@@ -351,12 +366,12 @@ function TaskSection({ app, completed }: { app: Planner; completed: boolean }) {
               type="button"
               variant="ghost"
               class="text-button clear"
-              title="清空已完成"
-              aria-label="清空已完成"
+              title={t('clearCompleted')}
+              aria-label={t('clearCompleted')}
               onClick={clear}
             >
               <Icon icon={Trash2} size={15} />
-              <span>清空</span>
+              <span>{t('clear')}</span>
             </Button>
           )}
         </div>

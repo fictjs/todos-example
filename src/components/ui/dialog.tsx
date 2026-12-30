@@ -1,3 +1,4 @@
+import { useTranslations } from '@fictjs/i18n'
 import type { FictNode } from 'fict'
 import { Dialog as DialogPrimitive } from '@fictjs/radix-ui'
 
@@ -19,6 +20,7 @@ export function DialogOverlay(props: GenericProps) {
 }
 
 export function DialogContent(props: GenericProps) {
+  const t = useTranslations()
   const { class: className, children, ...rest } = props
   return (
     <>
@@ -31,7 +33,7 @@ export function DialogContent(props: GenericProps) {
         {...rest}
       >
         {children}
-        <DialogPrimitive.Close aria-label='关闭' class='absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
+        <DialogPrimitive.Close aria-label={t('close')} class='absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
           <span aria-hidden='true'>×</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>

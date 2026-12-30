@@ -1,21 +1,8 @@
-export const colors = {
-  violet: '紫罗兰',
-  mint: '薄荷绿',
-  amber: '杏橙',
-  rose: '蔷薇粉',
-  blue: '晴空蓝',
-  cyan: '湖蓝',
-  lime: '青柠绿',
-  slate: '岩灰',
-} as const
-export type Color = keyof typeof colors
-export const covers = {
-  dawn: '山间晨曦',
-  lagoon: '青翠湖畔',
-  apricot: '橘色晚霞',
-  dusk: '暮色降临',
-} as const
-export type Cover = keyof typeof covers
+export const colors = ['violet', 'mint', 'amber', 'rose', 'blue', 'cyan', 'lime', 'slate'] as const
+export type Color = (typeof colors)[number]
+export const covers = ['dawn', 'lagoon', 'apricot', 'dusk'] as const
+export type Cover = (typeof covers)[number]
+
 export interface TaskList {
   id: string
   name: string
@@ -67,19 +54,24 @@ export function shiftDay(day: string, amount: number) {
   return dayKey(d)
 }
 export function relativeDay(day: string, today: string) {
-  if (day === today) return '今天'
-  if (day === shiftDay(today, 1)) return '明天'
-  if (day === shiftDay(today, -1)) return '昨天'
+  if (day === today) return 'today'
+  if (day === shiftDay(today, 1)) return 'tomorrow'
+  if (day === shiftDay(today, -1)) return 'yesterday'
   return ''
 }
-export function dayTitle(day: string, today: string) {
-  return relativeDay(day, today) || formatDay(day, today)
-}
-export function formatDay(day: string, today: string, weekday = false) {
-  const d = new Date(day + 'T12:00')
-  const year = day.slice(0, 4) === today.slice(0, 4) ? '' : d.getFullYear() + '年'
-  const suffix = weekday ? ' 星期' + '日一二三四五六'[d.getDay()] : ''
-  return `${year}${d.getMonth() + 1}月${d.getDate()}日${suffix}`
+export function formatDay(day: string, today: string, locale: 'en' | 'zh-CN', weekday = false) {
+  const date = new Date(day + 'T12:00')
+  const year = day.slice(0, 4) === today.slice(0, 4) ? undefined : 'numeric'
+  if (locale === 'zh-CN') {
+    const label = date.toLocaleDateString(locale, { year, month: 'long', day: 'numeric' })
+    return weekday ? label + ' ' + date.toLocaleDateString(locale, { weekday: 'long' }) : label
+  }
+  return date.toLocaleDateString('en-US', {
+    year,
+    month: 'short',
+    day: 'numeric',
+    weekday: weekday ? 'short' : undefined,
+  })
 }
 
 export function newTask(day: string, listId = '', important = false): Task {

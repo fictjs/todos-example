@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parseSpace } from '../src/lib/storage'
 import {
   dayKey,
-  dayTitle,
+  relativeDay,
   deleteList,
   example,
   formatDay,
@@ -18,9 +18,11 @@ const today = '2026-12-29'
 describe('local calendar', () => {
   it('keeps the calendar date instead of converting to UTC', () => {
     expect(dayKey(new Date(2026, 0, 1, 0, 1))).toBe('2026-01-01')
-    expect(dayTitle('2026-12-28', today)).toBe('昨天')
-    expect(formatDay(today, today, true)).toBe('12月29日 星期二')
-    expect(formatDay('2027-01-01', today)).toBe('2027年1月1日')
+    expect(relativeDay('2026-12-28', today)).toBe('yesterday')
+    expect(formatDay(today, today, 'en', true)).toBe('Tue, Dec 29')
+    expect(formatDay('2027-01-01', today, 'en')).toBe('Jan 1, 2027')
+    expect(formatDay(today, today, 'zh-CN', true)).toBe('12月29日 星期二')
+    expect(formatDay('2027-01-01', today, 'zh-CN')).toBe('2027年1月1日')
   })
   it('shifts by days across year boundaries and leap days', () => {
     expect(shiftDay(today, 3)).toBe('2027-01-01')

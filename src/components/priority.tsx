@@ -1,3 +1,4 @@
+import { useTranslations } from '@fictjs/i18n'
 import { Star } from 'lucide'
 import { Icon } from './icon'
 import { Toggle } from './ui/toggle'
@@ -7,8 +8,10 @@ export function Priority(props: {
   onChange: (value: boolean) => void
   labeled?: boolean
 }) {
+  const t = useTranslations()
   const pressed = () => props.active
-  const title = () => (props.labeled ? '重要任务' : props.active ? '取消重要' : '标为重要')
+  const title = () =>
+    props.labeled ? t('important') : props.active ? t('unmarkImportant') : t('markImportant')
   return (
     <Toggle
       type="button"
@@ -19,7 +22,7 @@ export function Priority(props: {
       aria-label={title()}
     >
       <Icon icon={Star} size={props.labeled ? 17 : 18} />
-      {props.labeled && <span>重要任务</span>}
+      {props.labeled && <span>{t('important')}</span>}
     </Toggle>
   )
 }

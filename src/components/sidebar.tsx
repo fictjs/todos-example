@@ -1,3 +1,4 @@
+import { useTranslations } from '@fictjs/i18n'
 import {
   CalendarDays,
   CircleCheckBig,
@@ -34,7 +35,6 @@ import {
 
 export const narrowScreen = '(max-width: 760px)'
 const navIcons = { day: Sun, upcoming: CalendarDays, important: Star, all: Layers, done: CircleCheckBig }
-const viewKeys = Object.keys(views) as (keyof typeof views)[]
 
 export function Brand() {
   return (
@@ -46,6 +46,7 @@ export function Brand() {
 }
 
 function SearchBox({ app }: { app: Planner }) {
+  const t = useTranslations()
   return (
     <InputGroup class="search-box">
       <InputGroupAddon>
@@ -54,8 +55,8 @@ function SearchBox({ app }: { app: Planner }) {
       <InputGroupInput
         type="text"
         inputMode="search"
-        placeholder="搜索任务"
-        aria-label="搜索任务"
+        placeholder={t('searchTasks')}
+        aria-label={t('searchTasks')}
         value={app.query()}
         onInput={(e: Event) => app.search((e.target as HTMLInputElement).value)}
         onKeyDown={(e: KeyboardEvent) => {
@@ -68,7 +69,11 @@ function SearchBox({ app }: { app: Planner }) {
         }}
       />
       {app.query() ? (
-        <InputGroupButton class="icon-button" aria-label="清空搜索" onClick={() => app.search('')}>
+        <InputGroupButton
+          class="icon-button"
+          aria-label={t('clearSearch')}
+          onClick={() => app.search('')}
+        >
           <Icon icon={X} size={15} />
         </InputGroupButton>
       ) : (
@@ -79,6 +84,7 @@ function SearchBox({ app }: { app: Planner }) {
 }
 
 export function Navigation({ app, mobile }: { app: Planner; mobile?: boolean }) {
+  const t = useTranslations()
   function newList() {
     app.sidebar(false)
     app.editor({ kind: 'list', list: { id: '', name: '', color: 'blue' } })
@@ -88,7 +94,7 @@ export function Navigation({ app, mobile }: { app: Planner; mobile?: boolean }) 
     app.editor({ kind: 'profile' })
   }
   return (
-    <Sidebar id="sidebar" class="sidebar" aria-label="任务导航">
+    <Sidebar id="sidebar" class="sidebar" aria-label={t('navTitle')}>
       <SidebarHeader class="side-header">
         <Brand />
         {mobile ? (
@@ -97,7 +103,7 @@ export function Navigation({ app, mobile }: { app: Planner; mobile?: boolean }) 
               type="button"
               variant="ghost"
               size="icon-sm"
-              aria-label="关闭侧栏"
+              aria-label={t('closeSidebar')}
               class="icon-button"
             >
               <Icon icon={X} size={20} />
@@ -108,38 +114,38 @@ export function Navigation({ app, mobile }: { app: Planner; mobile?: boolean }) 
             class="collapse"
             icon={PanelLeft}
             size={19}
-            label={app.compact() ? '展开侧栏' : '收起侧栏'}
+            label={app.compact() ? t('expandSidebar') : t('collapseSidebar')}
             onClick={() => app.compact(!app.compact())}
           />
         )}
       </SidebarHeader>
       <ScrollArea class="side-scroll" type="auto">
         <ScrollAreaViewport class="side-viewport">
-          <SidebarContent aria-label="我的任务" class="side-nav">
+          <SidebarContent aria-label={t('myTasks')} class="side-nav">
             <SearchBox app={app} />
             <Button
               type="button"
               variant="ghost"
               size="icon-sm"
               class="icon-button mini-search"
-              title="搜索任务"
-              aria-label="打开搜索"
+              title={t('searchTasks')}
+              aria-label={t('openSearch')}
               onClick={() => focusSearch(app)}
             >
               <Icon icon={Search} size={19} />
             </Button>
-            <SidebarSection class="navigation" aria-label="视图">
-              {viewKeys.map((key) => (
+            <SidebarSection class="navigation" aria-label={t('views')}>
+              {views.map((key) => (
                 <SidebarItem
                   class="nav-row"
                   key={key}
-                  title={views[key]}
-                  aria-label={views[key] + ' ' + app.counts()[key] + ' 项'}
+                  title={t(key)}
+                  aria-label={t('navCount', { name: t(key), count: app.counts()[key] })}
                   aria-current={!app.searching() && app.view() === key ? 'page' : undefined}
                   onClick={() => app.navigate(key)}
                 >
                   <Icon icon={navIcons[key]} size={19} />
-                  <span>{views[key]}</span>
+                  <span>{t(key)}</span>
                   <Badge class="nav-count" variant="ghost">
                     {app.counts()[key]}
                   </Badge>
@@ -148,16 +154,19 @@ export function Navigation({ app, mobile }: { app: Planner; mobile?: boolean }) 
             </SidebarSection>
             <Separator class="side-rule" />
             <SidebarSectionTitle class="list-label">
-              <h2>我的清单</h2>
-              <ToolButton icon={Plus} label="新建清单" onClick={newList} />
+              <h2>{t('myLists')}</h2>
+              <ToolButton icon={Plus} label={t('newList')} onClick={newList} />
             </SidebarSectionTitle>
-            <SidebarSection class="navigation" aria-label="我的清单">
+            <SidebarSection class="navigation" aria-label={t('myLists')}>
               {app.lists().map((list) => (
                 <SidebarItem
                   key={list.id}
                   class="nav-row"
                   title={list.name}
-                  aria-label={list.name + ' ' + (app.counts()['list:' + list.id] || 0) + ' 项'}
+                  aria-label={t('navCount', {
+                    name: list.name,
+                    count: app.counts()['list:' + list.id] || 0,
+                  })}
                   aria-current={!app.searching() && app.selectedList() === list.id ? 'page' : undefined}
                   onClick={() => app.navigate(`list:${list.id}`)}
                 >
@@ -181,8 +190,8 @@ export function Navigation({ app, mobile }: { app: Planner; mobile?: boolean }) 
           type="button"
           variant="ghost"
           class="profile"
-          title="个人设置"
-          aria-label={app.space().name + ' 个人空间 个人设置'}
+          title={t('profile')}
+          aria-label={t('profileLabel', { name: app.space().name })}
           onClick={profile}
         >
           <Avatar class="portrait" aria-hidden="true">
@@ -191,7 +200,7 @@ export function Navigation({ app, mobile }: { app: Planner; mobile?: boolean }) 
           </Avatar>
           <span class="profile-name">
             <strong>{app.space().name}</strong>
-            <small>个人空间</small>
+            <small>{t('workspace')}</small>
           </span>
           <Icon icon={Settings} size={18} />
         </Button>

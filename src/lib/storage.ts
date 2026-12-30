@@ -33,7 +33,7 @@ export function parseSpace(text: string): Workspace {
     typeof data.name !== 'string' ||
     !data.name.trim() ||
     typeof data.cover !== 'string' ||
-    !Object.hasOwn(covers, data.cover) ||
+    !covers.includes(data.cover) ||
     !Array.isArray(data.lists) ||
     !Array.isArray(data.tasks) ||
     !data.lists.every(
@@ -42,7 +42,7 @@ export function parseSpace(text: string): Workspace {
         typeof l.name === 'string' &&
         l.name.trim() &&
         typeof l.color === 'string' &&
-        Object.hasOwn(colors, l.color),
+        colors.includes(l.color),
     )
   ) {
     throw new Error('无法读取工作区')

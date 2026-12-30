@@ -1,3 +1,4 @@
+import { useTranslations } from '@fictjs/i18n'
 import { createContext, onDestroy, useContext } from 'fict'
 import type { FictNode } from 'fict'
 import { createSignal } from 'fict/advanced'
@@ -127,6 +128,7 @@ export function ToastViewport(props: GenericProps) {
 }
 
 export function Toast(props: GenericProps & { id?: string; title?: string; description?: string; variant?: ToastVariant; action?: ToastActionRecord; open?: boolean }) {
+  const t = useTranslations()
   const context = useContext(ToastContext)
   const { class: className, children, id, title, description, variant = 'default', action, open = true, ...rest } = props
   if (!open) return null
@@ -163,7 +165,7 @@ export function Toast(props: GenericProps & { id?: string; title?: string; descr
         </ToastAction>
       ) : null}
       {id && context ? (
-        <ToastClose aria-label='关闭提示' onClick={() => context.dismiss(id)}>
+        <ToastClose aria-label={t('closeToast')} onClick={() => context.dismiss(id)}>
           <span aria-hidden='true'>×</span>
         </ToastClose>
       ) : null}

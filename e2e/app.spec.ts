@@ -26,6 +26,7 @@ async function pickNextMonth(page: Page, day: number) {
 }
 
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('dayflow.language', 'zh-CN'))
   await page.clock.setFixedTime(new Date('2026-12-29T10:05:00+08:00'))
 })
 

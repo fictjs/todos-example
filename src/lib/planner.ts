@@ -1,3 +1,4 @@
+import type { Translate } from '@fictjs/i18n'
 import { createMemo, batch, onDestroy, onMount } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { loadSpace, parseSpace, storageKey } from './storage'
@@ -24,17 +25,14 @@ export type Editor =
   | { kind: 'profile' }
   | { kind: 'clear'; ids: Set<string> }
 
-export const views = {
-  day: '我的一天',
-  upcoming: '最近七天',
-  important: '重要任务',
-  all: '全部任务',
-  done: '已完成',
-} as const
+export const views = ['day', 'upcoming', 'important', 'all', 'done'] as const
 
 export type Planner = ReturnType<typeof createPlanner>
 
-export function createPlanner(notices: ReturnType<typeof import('~/components/ui/toast').useToast>) {
+export function createPlanner(
+  notices: ReturnType<typeof import('~/components/ui/toast').useToast>,
+  t: Translate<'common'>,
+) {
   const today = createSignal(dayKey())
   const initial = loadSpace(today())
   const space = createSignal(initial.space)
@@ -57,11 +55,12 @@ export function createPlanner(notices: ReturnType<typeof import('~/components/ui
   const selectedList = createMemo(() => (view().startsWith('list:') ? view().slice(5) : ''))
   const onlyDone = createMemo(() => view() === 'done' && !searching())
   const heading = createMemo(() => {
-    if (searching()) return '搜索结果'
+    if (searching()) return t('searchResults')
     if (view() === 'day' && day() !== today()) {
-      return relativeDay(day(), today()) || '每日安排'
+      return t(relativeDay(day(), today()) || 'plan')
     }
-    return getList(selectedList())?.name || views[view() as keyof typeof views] || '我的清单'
+    const key = views.find((key) => key === view())
+    return key ? t(key) : getList(selectedList())?.name || t('myLists')
   })
   const visible = createMemo(() =>
     selectedTasks(tasks(), view(), today(), day(), query(), filter(), sort()),
@@ -92,7 +91,7 @@ export function createPlanner(notices: ReturnType<typeof import('~/components/ui
       title: message,
       position: 'bottom-center',
       duration: undo ? 6500 : 2600,
-      action: undo ? { label: '撤销', onClick: undo } : undefined,
+      action: undo ? { label: t('undo'), onClick: undo } : undefined,
     })
   }
 
@@ -167,7 +166,7 @@ export function createPlanner(notices: ReturnType<typeof import('~/components/ui
     batch(() => {
       if (item.id) {
         updateTask(item, task)
-        if (!visible().some((t) => t.id === task.id)) notify('已更新任务')
+        if (!visible().some((t) => t.id === task.id)) notify(t('updated'))
       } else {
         if (searching() || !inView(task, view(), today(), day())) {
           navigate(task.day ? 'day' : 'all', task.day)
@@ -182,7 +181,7 @@ export function createPlanner(notices: ReturnType<typeof import('~/components/ui
   function removeTasks(ids: Set<string>) {
     const kept = tasks().filter((t) => !ids.has(t.id))
     const removed = tasks().length - kept.length
-    commit({ ...space(), tasks: kept }, `已删除 ${removed} 项任务`)
+    commit({ ...space(), tasks: kept }, t('tasksRemoved', { count: removed }))
     editor(null)
   }
   function saveList(list: TaskList) {
@@ -195,7 +194,7 @@ export function createPlanner(notices: ReturnType<typeof import('~/components/ui
     })
   }
   function removeList(list: TaskList) {
-    commit(deleteList(space(), list.id), '已删除清单，任务已保留')
+    commit(deleteList(space(), list.id), t('listDeleted'))
     editor(null)
   }
   function profile(name: string, cover: Cover) {

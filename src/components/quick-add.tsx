@@ -1,3 +1,4 @@
+import { useTranslations } from '@fictjs/i18n'
 import { $state } from 'fict'
 import { CornerDownLeft, Plus } from 'lucide'
 import type { Planner } from '~/lib/planner'
@@ -10,6 +11,7 @@ import { Form } from './ui/form'
 import { InputGroup, InputGroupAddon, InputGroupInput } from './ui/input-group'
 
 export function QuickAdd({ app }: { app: Planner }) {
+  const t = useTranslations()
   let draft = $state<Partial<Task>>({})
   const fields = () => ({ ...app.defaults(), ...draft })
   const setDay = (day: string) => {
@@ -42,7 +44,7 @@ export function QuickAdd({ app }: { app: Planner }) {
     <Form
       class="quick-add"
       hidden={app.onlyDone() || app.searching()}
-      aria-label="快速添加"
+      aria-label={t('quickAdd')}
       onSubmit={submit}
     >
       <InputGroup class="quick-text">
@@ -52,9 +54,9 @@ export function QuickAdd({ app }: { app: Planner }) {
         <InputGroupInput
           class="quick-field"
           name="quick-title"
-          aria-label="新任务"
+          aria-label={t('newTask')}
           maxLength={160}
-          placeholder="添加新任务…"
+          placeholder={t('placeholder')}
           autoComplete="off"
         />
       </InputGroup>
@@ -70,7 +72,7 @@ export function QuickAdd({ app }: { app: Planner }) {
         <ListPicker compact lists={app.lists()} id={fields().listId} onChange={setList} />
         <Priority active={fields().important} onChange={setPriority} />
         <Button class="primary add" type="submit">
-          添加
+          {t('add')}
           <Icon icon={CornerDownLeft} size={14} stroke={2.2} />
         </Button>
       </div>
