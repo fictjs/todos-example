@@ -1,7 +1,9 @@
-import { useTranslations } from '@fictjs/i18n'
+import { useI18n, useTranslations } from '@fictjs/i18n'
 import {
   CalendarDays,
+  ChevronDown,
   CircleCheckBig,
+  Languages,
   Layers,
   PanelLeft,
   Plus,
@@ -11,6 +13,7 @@ import {
   Sun,
   X,
 } from 'lucide'
+import { languageKey } from '~/lib/i18n'
 import { views, type Planner } from '~/lib/planner'
 import { isMobile } from '~/lib/hooks/is-mobile'
 import { Icon } from './icon'
@@ -80,6 +83,35 @@ function SearchBox({ app }: { app: Planner }) {
         <Kbd>{/Mac|iPad|iPhone/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</Kbd>
       )}
     </InputGroup>
+  )
+}
+
+function LanguagePicker() {
+  const { locale, setLocale, t } = useI18n()
+  async function change(event: Event) {
+    const value = (event.currentTarget as HTMLSelectElement).value
+    if (value !== 'en' && value !== 'zh-CN') return
+    if (await setLocale(value)) {
+      try {
+        localStorage.setItem(languageKey, value)
+      } catch {
+        // Keep the selected language in memory when storage is unavailable.
+      }
+    }
+  }
+  return (
+    <label class="language-picker" title={t('language')}>
+      <Icon icon={Languages} size={18} />
+      <select aria-label={t('language')} value={locale()} onChange={change}>
+        <option value="en" lang="en">
+          English
+        </option>
+        <option value="zh-CN" lang="zh-CN">
+          简体中文
+        </option>
+      </select>
+      <Icon icon={ChevronDown} size={15} />
+    </label>
   )
 }
 
@@ -186,6 +218,7 @@ export function Navigation({ app, mobile }: { app: Planner; mobile?: boolean }) 
         <ScrollBar orientation="vertical" forceMount />
       </ScrollArea>
       <SidebarFooter class="side-footer">
+        <LanguagePicker />
         <Button
           type="button"
           variant="ghost"

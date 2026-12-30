@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test'
+import { storageKey } from '../src/lib/storage'
+
+test('defaults to English even in a Chinese browser and switches without losing drafts', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date('2026-12-29T10:05:00+08:00'))
+  await page.goto('./')
+  await expect(page.locator('h1')).toHaveText('My Day')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page).toHaveTitle('Dayflow · My Lists')
+  const input = page.getByRole('textbox', { name: 'New task' })
+  await input.fill('Call 李明')
+  await input.press('Enter')
+  await input.fill('Work in progress')
+  const saved = await page.evaluate((key) => localStorage.getItem(key), storageKey)
+  await page.getByRole('combobox', { name: 'Language' }).selectOption('zh-CN')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
+  await expect(page).toHaveTitle('Dayflow · 我的清单')
+  await expect(page.locator('h1')).toHaveText('我的一天')
+  await expect(page.getByRole('textbox', { name: '新任务' })).toHaveValue('Work in progress')
+  await expect(page.getByText('Call 李明', { exact: true })).toBeVisible()
+  expect(await page.evaluate((key) => localStorage.getItem(key), storageKey)).toBe(saved)
+  await page.reload()
+  await expect(page.getByRole('combobox', { name: '语言' })).toHaveValue('zh-CN')
+  await page.getByRole('combobox', { name: '语言' }).selectOption('en')
+  await expect(page.getByTitle('Jump to date')).toContainText('Tue, Dec 29')
+  await page.getByTitle('Jump to date').click()
+  await expect(page.getByRole('gridcell', { name: /Tuesday, December 29, 2026/ })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.reload()
+  await expect(page.locator('h1')).toHaveText('My Day')
+  expect(await page.pageErrors()).toEqual([])
+})
+
+test('mobile sidebar switches languages even with storage blocked', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('Blocked')
+      },
+    })
+  })
+  await page.goto('./')
+  await expect(page.getByRole('alert')).toContainText('Local storage is unavailable')
+  await page.getByRole('button', { name: 'Open sidebar' }).click()
+  await page.getByRole('combobox', { name: 'Language' }).selectOption('zh-CN')
+  await page.getByRole('button', { name: '关闭侧栏' }).click()
+  await expect(page.locator('h1')).toHaveText('我的一天')
+  await expect(page.getByRole('alert')).toContainText('本地存储不可用')
+  expect(await page.pageErrors()).toEqual([])
+})
