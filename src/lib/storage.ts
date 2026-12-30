@@ -1,3 +1,4 @@
+import type { Locale } from '@fictjs/i18n'
 import {
   colors,
   covers,
@@ -58,15 +59,15 @@ export function parseSpace(text: string): Workspace {
   return data
 }
 
-export function loadSpace(today: string) {
+export function loadSpace(today: string, locale: Locale) {
   try {
     const saved = localStorage.getItem(storageKey)
     if (saved !== null) return { space: parseSpace(saved), writable: true }
-    const space = example(today)
+    const space = example(today, locale)
     localStorage.setItem(storageKey, JSON.stringify(space))
     return { space, writable: true }
   } catch {
     // Keep unknown or damaged data intact rather than replacing it with the demo.
-    return { space: example(today), writable: false }
+    return { space: example(today, locale), writable: false }
   }
 }

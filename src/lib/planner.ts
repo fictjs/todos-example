@@ -1,10 +1,11 @@
-import type { Translate } from '@fictjs/i18n'
+import type { Locale, Translate } from '@fictjs/i18n'
 import { createMemo, batch, onDestroy, onMount } from 'fict'
 import { createSignal } from 'fict/advanced'
 import { loadSpace, parseSpace, storageKey } from './storage'
 import {
   dayKey,
   relativeDay,
+  localizeSamples,
   deleteList,
   inView,
   matches,
@@ -32,9 +33,10 @@ export type Planner = ReturnType<typeof createPlanner>
 export function createPlanner(
   notices: ReturnType<typeof import('~/components/ui/toast').useToast>,
   t: Translate<'common'>,
+  locale: () => Locale,
 ) {
   const today = createSignal(dayKey())
-  const initial = loadSpace(today())
+  const initial = loadSpace(today(), locale())
   const space = createSignal(initial.space)
   const writable = createSignal(initial.writable)
   const view = createSignal<View>('day')
@@ -49,8 +51,9 @@ export function createPlanner(
   const sidebar = createSignal(false)
   const compact = createSignal(false)
   const editor = createSignal<Editor | null>(null)
-  const lists = createMemo(() => space().lists)
-  const tasks = createMemo(() => space().tasks)
+  const display = createMemo(() => localizeSamples(space(), locale()))
+  const lists = createMemo(() => display().lists)
+  const tasks = createMemo(() => display().tasks)
   const getList = (id: string) => lists().find((list) => list.id === id)
   const selectedList = createMemo(() => (view().startsWith('list:') ? view().slice(5) : ''))
   const onlyDone = createMemo(() => view() === 'done' && !searching())
@@ -138,7 +141,7 @@ export function createPlanner(
     if (undoMessage) notify(undoMessage, () => commit(previous))
   }
   function updateTask(task: Task, patch: Partial<Task>) {
-    const updated = tasks().map((t) => (t.id === task.id ? { ...t, ...patch } : t))
+    const updated = space().tasks.map((t) => (t.id === task.id ? { ...t, ...patch } : t))
     commit({ ...space(), tasks: updated })
   }
   function defaults() {
@@ -173,20 +176,22 @@ export function createPlanner(
         }
         if (!matches(task, filter())) filter('any')
         folded(false)
-        commit({ ...space(), tasks: [task, ...tasks()] })
+        commit({ ...space(), tasks: [task, ...space().tasks] })
       }
       editor(null)
     })
   }
   function removeTasks(ids: Set<string>) {
-    const kept = tasks().filter((t) => !ids.has(t.id))
+    const kept = space().tasks.filter((t) => !ids.has(t.id))
     const removed = tasks().length - kept.length
     commit({ ...space(), tasks: kept }, t('tasksRemoved', { count: removed }))
     editor(null)
   }
   function saveList(list: TaskList) {
     const next = { ...list, name: list.name.trim(), id: list.id || crypto.randomUUID() }
-    const updated = list.id ? lists().map((l) => (l.id === list.id ? next : l)) : [...lists(), next]
+    const updated = list.id
+      ? space().lists.map((l) => (l.id === list.id ? next : l))
+      : [...space().lists, next]
     batch(() => {
       commit({ ...space(), lists: updated })
       if (!list.id) navigate(`list:${next.id}`)

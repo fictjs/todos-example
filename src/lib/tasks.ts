@@ -1,3 +1,9 @@
+import type { Locale } from '@fictjs/i18n'
+import en from '../../locales/en/examples.json' with { type: 'json' }
+import zh from '../../locales/zh-CN/examples.json' with { type: 'json' }
+
+const examples = { en, 'zh-CN': zh }
+
 export const colors = ['violet', 'mint', 'amber', 'rose', 'blue', 'cyan', 'lime', 'slate'] as const
 export type Color = (typeof colors)[number]
 export const covers = ['dawn', 'lagoon', 'apricot', 'dusk'] as const
@@ -78,59 +84,67 @@ export function newTask(day: string, listId = '', important = false): Task {
   return { id: '', title: '', notes: '', listId, day, time: '', important, done: false }
 }
 
-export function example(today: string): Workspace {
-  const entries: [string, string, string, number | null, boolean?, boolean?, string?][] = [
-    [
-      '整理新版首页的设计反馈',
-      'work',
-      '09:30',
-      0,
-      true,
-      false,
-      '汇总可用性测试中的建议，标记需要和开发一起确认的细节。',
-    ],
-    ['和团队同步下周的迭代计划', 'work', '11:00', 0],
-    ['去花店买一束洋桔梗', 'life', '14:30', 0],
-    ['沿江慢跑 5 公里', 'sport', '18:00', 0, true],
-    [
-      '阅读《设计心理学》30 页',
-      'learn',
-      '21:00',
-      0,
-      false,
-      false,
-      '读完第三章，记下两个日常生活中的例子。',
-    ],
-    ['浇水，照顾阳台的植物', 'life', '08:00', 0, false, true],
-    ['回复客户邮件', 'work', '09:00', 0, false, true],
-    ['把交互原型发给开发同事', 'work', '10:00', 1, true],
-    ['预约周末的羽毛球场', 'sport', '12:30', 1],
-    ['整理读书笔记', 'learn', '', 2],
-    ['和小雨逛周末市集', 'life', '15:00', 4],
-    ['给家里挑一盏落地灯', 'life', '', null],
-    ['备份相册', '', '', null],
-  ]
+type ExampleKey = keyof typeof en
+const entries: [ExampleKey, string, string, number | null, boolean?, boolean?, ExampleKey?][] = [
+  ['feedback', 'work', '09:30', 0, true, false, 'feedbackNotes'],
+  ['planning', 'work', '11:00', 0],
+  ['flowers', 'life', '14:30', 0],
+  ['run', 'sport', '18:00', 0, true],
+  ['read', 'learn', '21:00', 0, false, false, 'readNotes'],
+  ['plants', 'life', '08:00', 0, false, true],
+  ['mail', 'work', '09:00', 0, false, true],
+  ['prototype', 'work', '10:00', 1, true],
+  ['court', 'sport', '12:30', 1],
+  ['study', 'learn', '', 2],
+  ['market', 'life', '15:00', 4],
+  ['lamp', 'life', '', null],
+  ['backup', '', '', null],
+]
+
+const sampleTasks = new Map(
+  entries.map(([title, , , , , , notes], i) => ['sample-' + i, { title, notes }]),
+)
+const sampleLists = [
+  { id: 'work', color: 'violet' },
+  { id: 'life', color: 'mint' },
+  { id: 'learn', color: 'amber' },
+  { id: 'sport', color: 'rose' },
+] as const
+
+export function example(today: string, locale: Locale = 'en'): Workspace {
+  const text = examples[locale]
   return {
-    name: '林夏',
+    name: text.name,
     cover: 'dawn',
-    lists: [
-      { id: 'work', name: '工作', color: 'violet' },
-      { id: 'life', name: '生活', color: 'mint' },
-      { id: 'learn', name: '学习', color: 'amber' },
-      { id: 'sport', name: '运动', color: 'rose' },
-    ],
-    tasks: entries.map(
-      ([title, listId, time, offset, important = false, done = false, notes = ''], i) => ({
-        id: 'sample-' + i,
-        title,
-        listId,
-        time,
-        day: offset === null ? '' : shiftDay(today, offset),
-        important,
-        done,
-        notes,
-      }),
-    ),
+    lists: sampleLists.map((list) => ({ ...list, name: text[list.id] })),
+    tasks: entries.map(([title, listId, time, offset, important = false, done = false, notes], i) => ({
+      id: 'sample-' + i,
+      title: text[title],
+      listId,
+      time,
+      day: offset === null ? '' : shiftDay(today, offset),
+      important,
+      done,
+      notes: notes ? text[notes] : '',
+    })),
+  }
+}
+
+// Legacy workspaces store literal sample text. Match both the stable ID and the
+// original field, and translate only the display model, never the saved records.
+export function localizeSamples(space: Workspace, locale: Locale) {
+  const label = (value: string, key?: ExampleKey) =>
+    key && (value === en[key] || value === zh[key]) ? examples[locale][key] : value
+  return {
+    lists: space.lists.map((list) => {
+      const sample = sampleLists.find(({ id }) => id === list.id)
+      return sample ? { ...list, name: label(list.name, sample.id) } : list
+    }),
+    tasks: space.tasks.map((task) => {
+      const sample = sampleTasks.get(task.id)
+      if (!sample) return task
+      return { ...task, title: label(task.title, sample.title), notes: label(task.notes, sample.notes) }
+    }),
   }
 }
 

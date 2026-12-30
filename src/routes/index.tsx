@@ -1,4 +1,4 @@
-import { I18nProvider, useTranslations } from '@fictjs/i18n'
+import { I18nProvider, useI18n, useTranslations } from '@fictjs/i18n'
 import { useDocumentLocale } from '@fictjs/i18n/browser'
 import { createDayflowI18n } from '~/lib/i18n'
 import { createEffect, onDestroy, onMount } from 'fict'
@@ -69,8 +69,8 @@ function MobileNavigation({ app }: { app: Planner }) {
 }
 
 function Workspace() {
-  const t = useTranslations()
-  const app = createPlanner(useToast(), t)
+  const { t, locale } = useI18n()
+  const app = createPlanner(useToast(), t, locale)
   const mobile = createSignal(isMobile(narrowScreen))
   const unsubscribe = subscribeIsMobile((value) => {
     if (!value) app.sidebar(false)

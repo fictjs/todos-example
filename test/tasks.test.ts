@@ -8,6 +8,7 @@ import {
   formatDay,
   inView,
   matches,
+  localizeSamples,
   newTask,
   selectedTasks,
   shiftDay,
@@ -39,8 +40,25 @@ describe('local calendar', () => {
 })
 
 describe('workspace', () => {
+  it('translates only unchanged sample fields without mutating saved or user-created data', () => {
+    const space = example(today, 'zh-CN')
+    space.tasks[0].title = 'Customized'
+    space.tasks[0].done = true
+    space.tasks.push({ ...space.tasks[1], id: 'custom' })
+    space.lists[1].name = '家务'
+    const snapshot = structuredClone(space)
+    const display = localizeSamples(space, 'en')
+    expect(display.tasks[0]).toMatchObject({ title: 'Customized', done: true })
+    expect(display.tasks[0].notes).toContain('usability')
+    expect(display.tasks[1].title).toContain('sprint')
+    expect(display.tasks.at(-1)).toEqual(snapshot.tasks.at(-1))
+    expect(display.lists[0].name).toBe('Work')
+    expect(display.lists[1].name).toBe('家务')
+    expect(space).toEqual(snapshot)
+  })
+
   it('finds notes outside the current view and applies the selected filter', () => {
-    const { tasks } = example(today)
+    const { tasks } = example(today, 'zh-CN')
     const found = selectedTasks(tasks, 'list:life', today, today, '  可用性 ', 'important', 'manual')
     expect(found.map((t) => t.listId)).toEqual(['work'])
     expect(selectedTasks(tasks, 'all', today, today, '可用性', 'list:life', 'manual')).toEqual([])

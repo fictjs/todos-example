@@ -1,6 +1,6 @@
 import { createI18n, readCatalog, useI18n, type Locale } from '@fictjs/i18n'
-import en from '../i18n.generated/data/en/common.json'
-import zh from '../i18n.generated/data/zh-CN/common.json'
+import en from '../i18n.generated/data/en/common.json' with { type: 'json' }
+import zh from '../i18n.generated/data/zh-CN/common.json' with { type: 'json' }
 import { formatDay, relativeDay } from './tasks'
 
 export const languageKey = 'dayflow.language'
