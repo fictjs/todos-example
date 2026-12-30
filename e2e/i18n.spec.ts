@@ -66,3 +66,18 @@ test('keeps the Tomorrow shortcut readable across New Year on narrow screens', a
   await page.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(date).toHaveText('Tomorrow')
 })
+
+test('fits English editor and completed task actions on a 320px screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('./')
+  await page.getByText('Review feedback on the new homepage').click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+  await page.getByRole('button', { name: 'Open sidebar' }).click()
+  await page.getByTitle('Completed', { exact: true }).click()
+  await expect(page.locator('h1')).toHaveText('Completed')
+  await expect(page.getByRole('button', { name: 'Clear completed' })).toBeInViewport({ ratio: 1 })
+  expect(await page.locator('h1').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+})

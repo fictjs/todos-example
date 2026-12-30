@@ -271,6 +271,7 @@
     font-size: 26px;
   }
   .hero-copy {
+    width: 100%;
     max-width: calc(100% - 18px);
   }
   .hero-copy .date-row {
@@ -342,6 +343,7 @@
     margin-left: auto;
   }
   .list-head {
+    flex-wrap: wrap;
     margin: 0 -2px 2px 0;
     min-height: 40px;
     gap: 4px;
@@ -408,7 +410,11 @@
     border-radius: 18px;
   }
   .editor {
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+  .actions {
+    flex-wrap: wrap;
   }
   .editor :is(input, textarea) {
     font-size: 16px;
@@ -430,7 +436,24 @@
     font-size: 13px;
   }
 }
+@media (max-width: 460px) {
+  .list-actions + .clear span {
+    display: none;
+  }
+  .list-head:has(.clear) .list-actions .text-button {
+    font-size: 0;
+    gap: 0;
+    width: 34px;
+    justify-content: center;
+  }
+  .list-head:has(.clear) .filter-tag span {
+    display: none;
+  }
+}
 @media (max-width: 395px) {
+  .actions button {
+    padding-inline: 10px;
+  }
   main {
     width: calc(100% - 30px);
   }
