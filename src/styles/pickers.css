@@ -1,5 +1,6 @@
 /* Picking a date, a time or a list */
 .quick-text {
+  box-shadow: none;
   border: 0;
   width: auto;
 }
@@ -54,6 +55,7 @@
   padding: 14px;
 }
 .day-presets {
+  width: 100%;
   display: flex;
   gap: 6px;
 }
@@ -72,6 +74,7 @@
   background-color: #ece8ff;
 }
 .date-calendar {
+  width: 100%;
   padding: 0;
   border: none;
   margin-top: 12px;
@@ -95,6 +98,7 @@
 }
 .date-calendar [role='gridcell'] {
   font-variant-numeric: tabular-nums;
+  width: 100%;
   height: 34px;
   font-size: 13px;
   border-radius: 9px;
@@ -109,7 +113,7 @@
   color: #5644c8;
   font-weight: 630;
 }
-.date-popup > [data-orientation] {
+.date-popup [data-slot='separator'] {
   margin: 12px 0;
   background: var(--hairline);
 }
@@ -152,6 +156,10 @@
 .picker-trigger svg {
   color: var(--muted-ink);
 }
+.list-chip .cn-select-trigger-icon {
+  display: none;
+}
+.picker-trigger > span:has(.cn-select-trigger-icon),
 .picker-trigger svg:last-child {
   margin-left: auto;
 }
@@ -285,10 +293,8 @@
   padding: 10px clamp(12px, 4vw, 20px) max(19px, env(safe-area-inset-bottom));
   animation: rise 0.16s ease-out;
 }
-.date-drawer > div[aria-hidden='true']:first-child {
-  margin: 0 auto;
-  width: 44px;
-  background: #e4e3ef;
+.date-drawer > [data-slot='drawer-content'] {
+  display: contents;
 }
 .date-heading {
   display: flex;
@@ -359,9 +365,6 @@
     column-gap: 24px;
     grid-template-rows: 1fr auto auto auto auto 1fr;
   }
-  .date-drawer > div[aria-hidden='true']:first-child {
-    display: none;
-  }
   .date-drawer .date-calendar {
     grid-row: 1 / -1;
     grid-column: 1;
@@ -373,7 +376,7 @@
   .date-drawer .day-presets {
     grid-area: 3 / 2;
   }
-  .date-drawer > [data-orientation] {
+  .date-drawer [data-slot='separator'] {
     grid-area: 4 / 2;
   }
   .date-drawer .schedule-actions {

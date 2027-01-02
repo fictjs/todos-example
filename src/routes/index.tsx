@@ -59,7 +59,13 @@ function MobileNavigation({ app }: { app: Planner }) {
           <Icon icon={Search} size={21} />
         </Button>
       </header>
-      <SheetContent onCloseAutoFocus={close} side="left" class="nav-sheet" aria-modal="true">
+      <SheetContent
+        onCloseAutoFocus={close}
+        side="left"
+        class="nav-sheet"
+        aria-modal="true"
+        showCloseButton={false}
+      >
         <SheetTitle class="sr-only">{t('navTitle')}</SheetTitle>
         <SheetDescription class="sr-only">{t('navDescription')}</SheetDescription>
         <Navigation app={app} mobile />
@@ -114,7 +120,7 @@ function Dayflow() {
     document.title = t('pageTitle')
   })
   return (
-    <ToastProvider>
+    <ToastProvider closeLabel={t('closeToast')}>
       <TooltipProvider delayDuration={450}>
         <Workspace />
       </TooltipProvider>

@@ -83,7 +83,8 @@ select:focus-visible {
 [role='radio'][aria-checked='false'] > [data-state='unchecked'] {
   display: none;
 }
-[data-slot='sheet-overlay'] {
+[data-slot='sheet-overlay'],
+[data-slot='drawer-overlay'] {
   background: #22223c56;
   backdrop-filter: blur(3px);
 }

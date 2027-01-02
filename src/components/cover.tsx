@@ -15,7 +15,6 @@ import {
   PopoverContent,
   PopoverHeader,
   PopoverPortal,
-  PopoverTitle,
   PopoverTrigger,
 } from './ui/popover'
 import { Progress } from './ui/progress'
@@ -139,7 +138,7 @@ export function CoverBanner({ app }: { app: Planner }) {
             collisionPadding={10}
           >
             <PopoverHeader>
-              <PopoverTitle class="popup-label">{t('changeCover')}</PopoverTitle>
+              <h2 class="popup-label">{t('changeCover')}</h2>
             </PopoverHeader>
             <CoverChoices current={app.space().cover} choose={choose} />
           </PopoverContent>

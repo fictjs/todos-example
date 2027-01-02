@@ -1,4 +1,4 @@
-const MOBILE_MEDIA_QUERY = '(max-width: 768px)'
+const MOBILE_MEDIA_QUERY = '(max-width: 767px)'
 
 export function isMobile(mediaQuery = MOBILE_MEDIA_QUERY): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {

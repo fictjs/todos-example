@@ -5,308 +5,366 @@
   "components": {
     "alert": {
       "name": "alert",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.607Z",
+      "installedAt": "2027-01-02T07:06:42.137Z",
       "files": {
-        "src/components/ui/alert.tsx": "1d546b343b4ac5a8bad6a958b13bd09b391c1686449f31a28d2e35c3fa47c619"
+        "src/components/ui/alert.tsx": "83a7ed6800270fc4d18dbe94909440911593a749c6fbde2e00e5ed4472e48166"
       }
     },
     "alert-dialog": {
       "name": "alert-dialog",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.608Z",
+      "installedAt": "2027-01-02T07:06:42.139Z",
       "files": {
-        "src/components/ui/alert-dialog.tsx": "273037d1a021bc772fff9d474577512e2fcb029f2c10f40aff72eddb5f8aa0b4"
+        "src/components/ui/alert-dialog.tsx": "420f17c64583020c4372e73ee879239db843ea6f160be6543de3603c706dd96e"
+      }
+    },
+    "aria-selection": {
+      "name": "aria-selection",
+      "version": "0.7.0",
+      "source": "builtin",
+      "installedAt": "2027-01-02T07:06:42.147Z",
+      "files": {
+        "src/lib/primitives/aria-selection.ts": "b78db11d2de99cb7aa3b90ee8eb48a020dae15c70c8710cb40e0269528afba1d"
       }
     },
     "avatar": {
       "name": "avatar",
-      "version": "0.5.0",
+      "version": "0.8.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.618Z",
+      "installedAt": "2027-01-02T07:06:42.140Z",
       "files": {
-        "src/components/ui/avatar.tsx": "ce7c5a863adaa6c83c891201c83272740af0c23f2f23f489886f53c06b1f649e"
+        "src/components/ui/avatar.tsx": "c4f842552a980573c2623d44346c9cf576694fc3eb45eb29c271dd306251130f"
       }
     },
     "badge": {
       "name": "badge",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:08:25.710Z",
+      "installedAt": "2027-01-02T07:06:42.140Z",
       "files": {
-        "src/components/ui/badge.tsx": "22b001b595bccf59c3d82c3277760af719ccb34c94ae8bb4e64a065fadf61191"
+        "src/components/ui/badge.tsx": "7cc75f90db6d4ee45e0bf87c4d63c571022c64ed8800615cb3067504f1cc6349"
       }
     },
     "button": {
       "name": "button",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:08:25.708Z",
+      "installedAt": "2027-01-02T07:06:42.138Z",
       "files": {
-        "src/components/ui/button.tsx": "3db3a1147bfad7d752c2bba53b4da5b46b75879ebd2f4434826809cc182eec5a"
+        "src/components/ui/button.tsx": "757a0c045ebcdad5872d4d51f86f621a8fb5cfa89f79ea2f68bd2add9a8aac96"
       }
     },
     "button-group": {
       "name": "button-group",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.617Z",
+      "installedAt": "2027-01-02T07:06:42.140Z",
       "files": {
-        "src/components/ui/button-group.tsx": "885a5e26e0881b55d99c40e272e67afcf0be366cb61357927a4b322d76781abf"
+        "src/components/ui/button-group.tsx": "77bf1c31d4d669c3029608c9e8f794ab842093623b8270b713e4dd203881d883"
       }
     },
     "calendar": {
       "name": "calendar",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.598Z",
+      "installedAt": "2027-01-02T07:06:42.142Z",
       "files": {
-        "src/components/ui/calendar.tsx": "d713a9a8436449c3de0bb7714dcb68bebf06d08923f7107032935b00419443ab"
+        "src/components/ui/calendar.tsx": "a0ef318a7a6e90aed28f910130ca831b900e20ac8d1f07b807bbba0e780d723f",
+        "src/lib/primitives/calendar.ts": "6f3d87ec9e8d63addf9268c59b8dd288b52ad0ee38d1298256783f9c0b409200"
       }
     },
     "card": {
       "name": "card",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.624Z",
+      "installedAt": "2027-01-02T07:06:42.143Z",
       "files": {
-        "src/components/ui/card.tsx": "8e9ff75c9fbee58308d7e37cc2e4f11d7b1e22acc19da39bb732f193d0f79eea"
+        "src/components/ui/card.tsx": "d11bf4ad4f8704260656800e416dec136c4a2e764f71fbfda3a50413467f1cf2"
       }
     },
     "checkbox": {
       "name": "checkbox",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:08:25.710Z",
+      "installedAt": "2027-01-02T07:06:42.143Z",
       "files": {
-        "src/components/ui/checkbox.tsx": "d8ff155a02ef5c71e93c1da3d339f35539cdce2e207990b6429235afc9fe58ff"
+        "src/components/ui/checkbox.tsx": "e0cff6268e5d9e5f977a672b46cfe8747b03f2b82182bf3bdc32bc8aaf529df3"
       }
     },
     "collapsible": {
       "name": "collapsible",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.624Z",
+      "installedAt": "2027-01-02T07:06:42.144Z",
       "files": {
-        "src/components/ui/collapsible.tsx": "764af92ef8b53b2e6fa8e17de7c37d28eb176298e89d340ba1202decca4d0762"
+        "src/components/ui/collapsible.tsx": "518bfca49801545a774688537ed7996bf8000eab97cf81f09911c5bf67c3edfb"
+      }
+    },
+    "component-icons": {
+      "name": "component-icons",
+      "version": "0.7.0",
+      "source": "builtin",
+      "installedAt": "2027-01-02T07:06:42.141Z",
+      "files": {
+        "src/lib/component-icons.ts": "31815e4cce5c679c22f019c327e0f77fa92d3b4cb2ac0fd635211f7f257acf05"
       }
     },
     "dialog": {
       "name": "dialog",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:08:25.710Z",
+      "installedAt": "2027-01-02T07:06:42.144Z",
       "files": {
-        "src/components/ui/dialog.tsx": "054801455e150ac69c5459e0ab3e101d29d20054ba1721564d1cf13bec383192"
+        "src/components/ui/dialog.tsx": "2075626b2a5c64a5eb8da843371707f4498dac059f58e18f98afe12be8de73e8"
+      }
+    },
+    "direction": {
+      "name": "direction",
+      "version": "0.7.0",
+      "source": "builtin",
+      "installedAt": "2027-01-02T07:06:42.141Z",
+      "files": {
+        "src/components/ui/direction.tsx": "0885d712203b4539da0db6069b11302fd6c35be22e84f203edba6d380761decb"
       }
     },
     "drawer": {
       "name": "drawer",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T15:09:50.515Z",
+      "installedAt": "2027-01-02T07:06:42.146Z",
       "files": {
-        "src/components/ui/drawer.tsx": "98b9b426629989527c1ff74143862fbdca6d61296033324e65d4aee6215ba257"
+        "src/components/ui/drawer.tsx": "fd796939736d73add08ad73f187042820f8713792717433223db0ff7964f29c3",
+        "src/lib/primitives/drawer.ts": "b35def95d4d7bc5307cae0862d6b2ee33ec1832eee473ed9e77eec20396e6ee3"
       }
     },
     "dropdown-menu": {
       "name": "dropdown-menu",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.609Z",
+      "installedAt": "2027-01-02T07:06:42.147Z",
       "files": {
-        "src/components/ui/dropdown-menu.tsx": "33b93b9ee1898f4d82eb84e6e1b1d3c0736790f513f81dca5f1a556bc2cb6d4f"
+        "src/components/ui/dropdown-menu.tsx": "e5016f5ce4fd8166a5b94ccc7ea35f1978aae41c4439d0273f0db61357586dbe"
       }
     },
     "empty": {
       "name": "empty",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.621Z",
+      "installedAt": "2027-01-02T07:06:42.148Z",
       "files": {
-        "src/components/ui/empty.tsx": "97dbd09cf6a6f184706fb910f0a881222f2b658be7d3bf64e9a885c506add99d"
+        "src/components/ui/empty.tsx": "da538d036c8174dab5e06d174b2d0594cf0382a9215549d7ddcbdda981ab2a49"
       }
     },
     "field": {
       "name": "field",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.600Z",
+      "installedAt": "2027-01-02T07:06:42.148Z",
       "files": {
-        "src/components/ui/field.tsx": "84672b55fd4fad20a403562aa0b8abb1e8d6c6a3263c02e428280805f80a92fe"
+        "src/components/ui/field.tsx": "7210226c997db9ac062074fd64f6751cdcf6abba18398a0a5fb433ce84929e20"
       }
     },
     "form": {
       "name": "form",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.625Z",
+      "installedAt": "2027-01-02T07:06:42.149Z",
       "files": {
-        "src/components/ui/form.tsx": "c9dce3bd662e2d6a74233dc616625a40a0d33c23cbcdf9bb7b208ec671cfab5b"
+        "src/components/ui/form.tsx": "bf819fba49d3a14b04be8e3631c7346633481c83a65b268d96339a2326953c51"
       }
     },
     "input": {
       "name": "input",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:08:25.710Z",
+      "installedAt": "2027-01-02T07:06:42.149Z",
       "files": {
-        "src/components/ui/input.tsx": "ce007581fd829b4fc3f2feb80aae30ac6f278d6aaa9da5b14d579f265c8c3a3a"
+        "src/components/ui/input.tsx": "a71e8ce72d22348cbae37e6edb0e80780a5b7881e1b66c08ded0d8fa73df214c"
       }
     },
     "input-group": {
       "name": "input-group",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.615Z",
+      "installedAt": "2027-01-02T07:06:42.150Z",
       "files": {
-        "src/components/ui/input-group.tsx": "8485bfb839ddf351d50beceb059d0f2a45023852a9367aeec0d67f2cbe3ada93"
+        "src/components/ui/input-group.tsx": "6e3b5b477af7bc97982deb2eb9f0118d44d372040bf582409912e6a3544c80dd"
       }
     },
     "is-mobile": {
       "name": "is-mobile",
-      "version": "0.4.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.603Z",
+      "installedAt": "2027-01-02T07:06:42.150Z",
       "files": {
-        "src/lib/hooks/is-mobile.ts": "f925e268f3c3da30c15df89ed7912fb5302f42acfe7a824c82e716e46c87657a"
+        "src/lib/hooks/is-mobile.ts": "c4bcebe6e1e75df31f07e7543865f6b09365dd06f5ef4014dc56fd0bbe44ebe5"
       }
     },
     "item": {
       "name": "item",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.622Z",
+      "installedAt": "2027-01-02T07:06:42.150Z",
       "files": {
-        "src/components/ui/item.tsx": "3733f39291b853d25e2483285c1450689ba71091b185e324ec1f44c35b9ffd23"
+        "src/components/ui/item.tsx": "08541d14a37ee50fbbc5110b83883b687762bb09ce8f9578e2fe5d403fd0f439"
       }
     },
     "kbd": {
       "name": "kbd",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.623Z",
+      "installedAt": "2027-01-02T07:06:42.150Z",
       "files": {
-        "src/components/ui/kbd.tsx": "bc0b153031dadc424627f159d73bf9a6a08ab3e6eeef332673dc9a96b50f324c"
+        "src/components/ui/kbd.tsx": "da61927e6bec9d4afdf5d66dc073478faf5216b3419f0eedcf7b798858fb4841"
       }
     },
     "label": {
       "name": "label",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.599Z",
+      "installedAt": "2027-01-02T07:06:42.148Z",
       "files": {
-        "src/components/ui/label.tsx": "8d9aa5b9723eb5f6599de278954a6d68ee41310fba0efdd810b4a0d4d27f0c3b"
+        "src/components/ui/label.tsx": "705227e14c6972e714c805d09d32a81db168b0f115a0dfa07f38e82a5982ed3b"
+      }
+    },
+    "overlay-branches": {
+      "name": "overlay-branches",
+      "version": "0.7.0",
+      "source": "builtin",
+      "installedAt": "2027-01-02T07:06:42.139Z",
+      "files": {
+        "src/lib/primitives/overlay-branches.ts": "fbe6ba8803bec94f389e42c28dd3b6cb218c62ae1bd656bf1470add35803b66d"
       }
     },
     "popover": {
       "name": "popover",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.595Z",
+      "installedAt": "2027-01-02T07:06:42.151Z",
       "files": {
-        "src/components/ui/popover.tsx": "5423fe21ca0b9e05d50d75ba9e0ac2b656aeb70c997f53664b72e774e951585d"
+        "src/components/ui/popover.tsx": "8f9c19b1842d3571c92ab109df9dd76264f9dc4389bd0578b7ee5becc91afafa"
       }
     },
     "progress": {
       "name": "progress",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:08:25.711Z",
+      "installedAt": "2027-01-02T07:06:42.151Z",
       "files": {
-        "src/components/ui/progress.tsx": "33bab83b893ed11a23ac776f5d1c07d20c4f4906f91fa3bc84d885b1da629d28"
+        "src/components/ui/progress.tsx": "f23db8f868a965d162d487cca4e577212719d06a8bdc6789f5ebfac23003cdce"
       }
     },
     "radio-group": {
       "name": "radio-group",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.623Z",
+      "installedAt": "2027-01-02T07:06:42.151Z",
       "files": {
-        "src/components/ui/radio-group.tsx": "07dcf2b80eb311d4aa0de0c8862a65b8c3aa1b559255375f99e4c002674713f0"
+        "src/components/ui/radio-group.tsx": "448f420582e4b4195d49dcc67608d3781da8c99967afa1e175bc334e13941e08"
       }
     },
     "scroll-area": {
       "name": "scroll-area",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.604Z",
+      "installedAt": "2027-01-02T07:06:42.151Z",
       "files": {
-        "src/components/ui/scroll-area.tsx": "4d643717deb54e211143374964de336db8476e47ece521786a691c4a801a26b0"
+        "src/components/ui/scroll-area.tsx": "c1fa994fcbb6db0db1afb38c94e7ff870faf4156b1d2c7a78bc3cb5b5d1ada52"
       }
     },
     "select": {
       "name": "select",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.598Z",
+      "installedAt": "2027-01-02T07:06:42.152Z",
       "files": {
-        "src/components/ui/select.tsx": "b3fb7fe3ed30636696a727122bd13ab6c9a07b6d2795205611940fb66ea2fe7f"
+        "src/components/ui/select.tsx": "ac55e35075788d14827c1c95144886f83d933263954bc99d29e43778297188c5"
       }
     },
     "separator": {
       "name": "separator",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.609Z",
+      "installedAt": "2027-01-02T07:06:42.147Z",
       "files": {
-        "src/components/ui/separator.tsx": "845a3c3d6a7c74f25776ea09488f5dd6af6a9d00887c76d287d43f44e85adfa8"
+        "src/components/ui/separator.tsx": "c8d784cf99aed84058b80dcfab2004082d20aaf8d1a20e58e22067b65e11c5f8"
       }
     },
     "sheet": {
       "name": "sheet",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.607Z",
+      "installedAt": "2027-01-02T07:06:42.145Z",
       "files": {
-        "src/components/ui/sheet.tsx": "02181c4d0c7e54bb98b43b498bf67ba80729fffd7245cc5e59afc678505912c3"
+        "src/components/ui/sheet.tsx": "aab742eebae44faad99955db69be30f2b15ed08cc32936dd4fbdf2d667f3afc3"
       }
     },
     "sidebar": {
       "name": "sidebar",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.603Z",
+      "installedAt": "2027-01-02T07:06:42.153Z",
       "files": {
-        "src/components/ui/sidebar.tsx": "bd0113bbcd669a31e54dcd9d04ac00ac954c249fb2193018087967653d44ff23"
+        "src/components/ui/sidebar.tsx": "f2e9f94dca3d35bdf5f4ce1177880472cbe1b3772fdac8f7e331d94716a08adb"
+      }
+    },
+    "skeleton": {
+      "name": "skeleton",
+      "version": "0.7.0",
+      "source": "builtin",
+      "installedAt": "2027-01-02T07:06:42.152Z",
+      "files": {
+        "src/components/ui/skeleton.tsx": "31e58d3915f28b8988ce8aeb17c9a3b0ea38c5ae75c494981523677c0f6460c8"
       }
     },
     "textarea": {
       "name": "textarea",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:08:25.711Z",
+      "installedAt": "2027-01-02T07:06:42.149Z",
       "files": {
-        "src/components/ui/textarea.tsx": "cb1dff93cfc67eb6b7ba0423af91acc9ce4bfec45b995490f4563a1607161b84"
+        "src/components/ui/textarea.tsx": "2be57b947b8a1bdc29aa0f9dbed2d5a8a552cc3dca8199b4b1bbbf193b4a5ce9"
       }
     },
     "toast": {
       "name": "toast",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.617Z",
+      "installedAt": "2027-01-02T07:06:42.154Z",
       "files": {
-        "src/components/ui/toast.tsx": "9a4d3e5f1ce22117c5d089b686489af869a82f6078231046f45390eac73258c6"
+        "src/components/ui/toast.tsx": "6da861ef41917cb43f068ebba9172601ed37c435f71056a2f244c1ac158c7a4b",
+        "src/lib/primitives/toast.ts": "c5a1daae5849f099cb70f5f623c9f05d40855bc374b8963978f3b89b5642ec73",
+        "src/components/ui/toaster.tsx": "a757a488a8603c7c4b89e808a311d7d8d25a89355ab9624f48715b5db33e72e5"
       }
     },
     "toggle": {
       "name": "toggle",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.601Z",
+      "installedAt": "2027-01-02T07:06:42.155Z",
       "files": {
-        "src/components/ui/toggle.tsx": "0eadb29a93cef9ffb9bcb3d43c289c60f96eb9555e7983b35fe92e5b7e551483"
+        "src/components/ui/toggle.tsx": "bfdc238af0fd1850dd86dce0335ec6aa3d73d0bd99a76cfd08853f5549c0839c"
       }
     },
     "tooltip": {
       "name": "tooltip",
-      "version": "0.5.0",
+      "version": "0.7.0",
       "source": "builtin",
-      "installedAt": "2026-12-29T14:48:47.602Z",
+      "installedAt": "2027-01-02T07:06:42.152Z",
       "files": {
-        "src/components/ui/tooltip.tsx": "92abc12178cdb27c12f34780380fa41ece8ff1d42f229bba7a02497b86df8df4"
+        "src/components/ui/tooltip.tsx": "8903e3ac14521cbcf048c046960116df82baffe672ba863e57a343a71c2afa61"
+      }
+    },
+    "use-mobile": {
+      "name": "use-mobile",
+      "version": "0.7.0",
+      "source": "builtin",
+      "installedAt": "2027-01-02T07:06:42.153Z",
+      "files": {
+        "src/lib/hooks/use-mobile.ts": "86b3f58bc66250f0ac46e0b450eb65c8f1921f74def6dce1bbb8b4042b536d68"
       }
     }
   },

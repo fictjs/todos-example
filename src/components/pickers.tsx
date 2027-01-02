@@ -11,19 +11,21 @@ import { Button } from './ui/button'
 import { ButtonGroup } from './ui/button-group'
 import {
   Calendar,
+  CalendarDayButton,
+  type CalendarDayProps,
   CalendarGrid,
   CalendarHeader,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarTitle,
 } from './ui/calendar'
-import { DialogPortal } from './ui/dialog'
 import {
   Drawer,
   DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
+  DrawerPortal,
   DrawerTitle,
   DrawerTrigger,
 } from './ui/drawer'
@@ -34,6 +36,13 @@ import { Separator } from './ui/separator'
 const digits = (total: number) => Array.from({ length: total }, (_, i) => String(i).padStart(2, '0'))
 const hours = digits(24)
 const minutes = digits(60)
+
+// A modal hides any existing portal hosts outside it, even those that are empty.
+// Mount the menu only when the user opens it inside the drawer or editor.
+function PickerOptions(props: Parameters<typeof SelectContent>[0] & { open: () => boolean }) {
+  const { open, ...content } = props
+  return open() ? <SelectContent {...content} /> : null
+}
 
 function TimeUnit(props: {
   label: string
@@ -52,11 +61,10 @@ function TimeUnit(props: {
         aria-label={t('fieldValue', { field: props.label, value: props.value || t('unset') })}
       >
         <span>{props.value || '--'}</span>
-        <Icon icon={ChevronDown} size={13} />
       </SelectTrigger>
-      <SelectContent
-        regionLabel={props.label}
+      <PickerOptions
         open={open}
+        aria-label={props.label}
         onOpenAutoFocus={focusChoice}
         class="choice-panel numbers"
         position="popper"
@@ -69,7 +77,7 @@ function TimeUnit(props: {
             {value}
           </SelectItem>
         ))}
-      </SelectContent>
+      </PickerOptions>
     </Select>
   )
 }
@@ -112,6 +120,16 @@ type DatePickerProps = {
 
 // A date-only ISO string is parsed as UTC by Date. Keep the selected local day.
 const localDate = (value: string) => new Date(value + 'T12:00')
+
+function DayButton(props: CalendarDayProps) {
+  const date = props.day instanceof Date ? props.day : props.day.date
+  return (
+    <CalendarDayButton
+      {...props}
+      aria-label={date.toLocaleDateString(props.locale, { dateStyle: 'full' })}
+    />
+  )
+}
 
 const outsideCalendar = (day: Date) => day.getFullYear() < 1 || day.getFullYear() > 9999
 
@@ -215,6 +233,8 @@ export function DatePicker(props: DatePickerProps) {
         class="date-calendar"
         locale={locale}
         weekStartsOn={1}
+        fixedWeeks
+        components={{ DayButton }}
         value={selected}
         month={month}
         onMonthChange={month}
@@ -257,9 +277,9 @@ export function DatePicker(props: DatePickerProps) {
   return (
     <>
       {drawer() ? (
-        <Drawer open={open} onOpenChange={toggle}>
+        <Drawer open={open} onOpenChange={toggle} showSwipeHandle={false}>
           <DrawerTrigger asChild>{trigger()}</DrawerTrigger>
-          <DialogPortal>
+          <DrawerPortal>
             <DrawerContent
               class="date-popup date-drawer"
               aria-modal="true"
@@ -282,7 +302,7 @@ export function DatePicker(props: DatePickerProps) {
               </DrawerHeader>
               {panel()}
             </DrawerContent>
-          </DialogPortal>
+          </DrawerPortal>
         </Drawer>
       ) : (
         <Popover open={open} onOpenChange={toggle}>
@@ -333,11 +353,10 @@ export function ListPicker(props: {
           <Icon icon={List} size={17} />
         )}
         <span class="list-name">{list()?.name || (props.compact ? t('list') : t('unlisted'))}</span>
-        {!props.compact && <Icon icon={ChevronDown} size={14} />}
       </SelectTrigger>
-      <SelectContent
-        regionLabel={title()}
+      <PickerOptions
         open={open}
+        aria-label={title()}
         onOpenAutoFocus={focusChoice}
         class="choice-panel list-choices"
         position="popper"
@@ -361,7 +380,7 @@ export function ListPicker(props: {
             </span>
           </SelectItem>
         ))}
-      </SelectContent>
+      </PickerOptions>
     </Select>
   )
 }

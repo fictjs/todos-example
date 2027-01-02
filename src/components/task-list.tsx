@@ -187,13 +187,16 @@ function TaskRow({ app, task }: { app: Planner; task: Task }) {
     const trigger = document.getElementById(menu?.getAttribute('aria-labelledby') || '')
     const row = trigger?.closest('.task')
     if (!row) return
-    const neighbor = row.nextElementSibling || row.previousElementSibling
-    const fallback =
-      neighbor?.querySelector<HTMLElement>('.more') ??
-      row.closest('section')?.querySelector<HTMLElement>('.toggle-section')
+    const neighbor = row.nextElementSibling ?? row.previousElementSibling
+    const nextId = neighbor?.getAttribute('data-task-id')
+    const section = row.closest('section')
     requestAnimationFrame(() => {
-      if (!trigger?.isConnected && document.activeElement === document.body)
-        fallback?.focus({ preventScroll: true })
+      if (trigger?.isConnected || document.activeElement !== document.body) return
+      // The list can remount its remaining rows, so resolve the button after the update.
+      const next =
+        nextId && document.querySelector<HTMLElement>(`[data-task-id="${CSS.escape(nextId)}"] .more`)
+      const fallback = next || section?.querySelector<HTMLElement>('.toggle-section')
+      fallback?.focus({ preventScroll: true })
     })
   }
   const move = (event: Event) => {
@@ -212,7 +215,7 @@ function TaskRow({ app, task }: { app: Planner; task: Task }) {
     app.removeTasks(new Set([task.id]))
   }
   return (
-    <Item role="listitem" class="task" data-done={task.done}>
+    <Item role="listitem" class="task" data-task-id={task.id} data-done={task.done}>
       <Checkbox
         class="task-check"
         checked={checked}

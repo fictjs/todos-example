@@ -313,6 +313,7 @@ export function EditorDialog({ app }: { app: Planner }) {
     <Dialog defaultOpen onOpenChange={toggle}>
       <DialogPortal>
         <DialogContent
+          closeLabel={t('close')}
           class="editor-modal"
           aria-modal="true"
           onInteractOutside={keepPickerOpen}
