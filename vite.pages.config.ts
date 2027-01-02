@@ -12,5 +12,15 @@ export default defineConfig({
       'virtual:fict-kit/entry-client': fileURLToPath(new URL('./src/entry-pages.ts', import.meta.url)),
     },
   },
-  build: { outDir: 'dist/pages' },
+  build: {
+    outDir: 'dist/pages',
+    // Keep third-party code cacheable across changes to the planner and its translations.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'vendor', test: /[\\/]node_modules[\\/]/ }],
+        },
+      },
+    },
+  },
 })
