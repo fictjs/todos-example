@@ -32,15 +32,14 @@
     "@fictjs/ssr": "^0.40.1",
     "@fontsource-variable/inter": "^6.0.1",
     "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
+    "cn": "0.5.2",
     "fict": "^0.40.1",
-    "lucide": "^1.96.0",
-    "tailwind-merge": "^3.7.3"
+    "lucide": "^1.96.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@fictjs/i18n-tools": "0.1.1",
-    "@fictjs/shadcn": "0.6.0",
+    "@fictjs/shadcn": "0.7.1",
     "@fictjs/vite-plugin": "^0.40.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
