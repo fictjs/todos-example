@@ -1,76 +1,89 @@
 # Dayflow · My Lists
 
-一个用 Fict 0.40.0、Fict Kit 0.2.0 和 Fict 版 shadcn CLI 0.6.0 构建的双语待办示例。首次访问默认显示英文，可在侧栏底部切换为简体中文。界面适配桌面和手机，插画、字体和图标都随应用提供。
+[Try Dayflow](https://fictjs.github.io/todos-example/) · [Mobile preview](docs/mobile.png) · [Build and deployment](https://github.com/fictjs/todos-example/actions/workflows/pages.yml)
 
-[在线体验 Dayflow](https://fictjs.github.io/todos-example/) · [查看构建与部署](https://github.com/fictjs/todos-example/actions/workflows/pages.yml)
+Dayflow is a bilingual task planner built with [Fict](https://github.com/fictjs/fict) 0.40.1 and Fict Kit 0.2.0. Plan your day, organize tasks into lists, and switch between English and Simplified Chinese without losing your draft. Your workspace stays in your browser.
 
-在线示例把任务保存在当前浏览器，本地开发和在线站点的数据各自独立。
+![Dayflow on desktop with a daily plan, task progress, and personal lists](docs/desktop.png)
 
-![Dayflow 桌面预览](docs/desktop.png)
+[Desktop date and time picker](docs/schedule.png) · [Mobile date and time picker](docs/mobile-schedule.png)
 
-[手机预览](docs/mobile.png) · [桌面日期与时间](docs/schedule.png) · [手机日期与时间](docs/mobile-schedule.png)
+## Run locally
 
-## 启动
-
-需要 Node.js 22.18 或更新版本和 pnpm 10。进入本目录后运行以下命令。
+Use Node.js 22.18 or later and pnpm 10. The repository pins the pnpm version in `package.json`.
 
 ```sh
+git clone https://github.com/fictjs/todos-example.git
+cd todos-example
 pnpm install --frozen-lockfile
 pnpm dev --host 127.0.0.1 --port 5188
 ```
 
-打开 [Dayflow](http://127.0.0.1:5188/)。首次打开时，应用会根据本地日期创建示例任务。下文使用简体中文界面中的按钮名称。
+Open [Dayflow on port 5188](http://127.0.0.1:5188/). On your first visit, Dayflow creates sample tasks relative to your local date. The live demo and your local server each have their own workspace.
 
-- 输入标题按 Enter 快速添加。输入框为空时，点「添加」可以填写备注、清单和时间。
-- 点任务标题编辑，点星形标为重要。每行末尾的菜单可以复制、移动或删除任务。删除后可在底部提示中撤销。
-- 点封面上的日期直接跳转，点左右箭头按天切换。「最近七天」包含今天。用 ⌘ K 或 Ctrl K 跨清单搜索标题和备注。
-- 点快速添加栏的日历，选日期后可继续选小时和分钟，点「确定」收起面板。编辑任务时可分别更改日期和时间，点「保存修改」生效。
-- 日历从周一开始。键盘进入日期网格后，左右键换日，上下键换周，Home 和 End 跳到本周首尾，Page Up 和 Page Down 切换月份，加 Shift 切换年份。Enter 选中，Esc 逐层关闭。
-- 点「我的清单」旁的加号创建清单。在清单页面点铅笔可编辑或删除，删除清单会将任务移到未分类。
-- 点封面右上角切换配色，点侧栏底部修改昵称。手机上用左上角按钮打开侧栏。
+## Try the planner
 
-## 语言与翻译
+- **Add a task.** Type a title and press Enter. Select **Add** with an empty field to open the full editor, where you can add notes, choose a list, and set a schedule.
+- **Organize your day.** Select a task title to edit it, use the star to mark it important, or open **More actions** to move, duplicate, or delete it. Use **Undo** to restore a deleted task.
+- **Browse and search.** Select the date on the cover to jump to a day. **Next 7 days** includes today. Press ⌘ K or Ctrl K to search titles and notes across lists.
+- **Schedule a task.** Open the calendar beside the input, pick a date, and choose an optional hour and minute. Select **Done**. In the editor, select **Save** to apply changes. You can clear the date and time independently.
+- **Manage lists.** Use the plus button next to **My lists** to create a list. Select the pencil on a list to rename or delete it. Deleting a list moves its tasks to **Unlisted**.
+- **Personalize the workspace.** Change the cover from its top-right corner or edit your nickname from the sidebar footer. On a phone, open the sidebar with the top-left menu button.
 
-应用使用 [@fictjs/i18n](https://www.npmjs.com/package/@fictjs/i18n)。即使浏览器语言为中文，新用户也会先看到英文。在侧栏底部的 Language 菜单切换 English 或简体中文，手机上先点左上角的菜单按钮。选择单独保存在 `dayflow.language`。如果浏览器禁用本地存储，切换仅在当前页面有效。
+The calendar starts on Monday. Dates use local calendar days, and times use a 24-hour clock with minute precision. If you select only the hour or the minute, the other field defaults to `00`. The picker opens in a bottom drawer on narrow or short screens.
 
-- `locales/en/common.json` 是界面文案源文件，`locales/zh-CN/common.json` 提供简体中文翻译。日期、无障碍标签、提示和数量文案随界面一起切换。
-- 两种语言的 `examples.json` 提供初始示例。切换时只翻译仍保留原始示例值的清单名称、任务标题和备注。自建内容和昵称保持原样。
-- `fict-i18n.config.ts` 配置英文回退及翻译校验。`pnpm i18n` 使用 `@fictjs/i18n-tools` 检查缺失或多余的键和不兼容的参数，生成词典及类型到 `src/i18n.generated/`。生成文件无需提交。启动开发服务器、构建、类型检查和单元测试会自动编译词典，开发期间修改文案后再运行一次 `pnpm i18n`。
-- `src/lib/i18n.ts` 在应用挂载时加载两种语言的词典。切换语言无需刷新页面或请求翻译文件。
-
-## 实现
-
-Kit 官方脚手架使用 Node 适配器和 Playwright。组件通过 `@fictjs/shadcn` 的内置 registry 生成，沿用 Kit 的 `~` 路径别名。复现初始脚手架时，在新的父目录中运行 `pnpm dlx @fictjs/create-fict@0.2.0 todo --yes --adapter node --playwright`。本项目已经初始化好，扩展组件可以直接运行 `pnpm ui add <组件名>`。
-
-| 位置 | 用途 |
+| Calendar shortcut | Action |
 | --- | --- |
-| `src/routes/index.tsx` | Kit 页面、键盘快捷键和响应式导航 |
-| `src/lib/planner.ts` | Fict 信号、派生视图、任务操作和撤销 |
-| `src/lib/tasks.ts` 与 `storage.ts` | 本地日历、筛选排序、示例数据和存储校验 |
-| `src/components/ui/` | 项目内的 Fict 版 shadcn 组件源码 |
-| `src/components/pickers.tsx` | 日历、时分选择、清单选择和移动端抽屉 |
-| `src/components/` | 快速输入、任务列表、编辑弹窗、侧栏和封面 |
-| `src/styles/` 与 `public/lake.svg` | 主题、布局、响应式样式和四种风景配色 |
+| Left / Right | Move one day |
+| Up / Down | Move one week |
+| Home / End | Jump to the first or last day of the week |
+| Page Up / Page Down | Move one month |
+| Shift + Page Up / Page Down | Move one year |
+| Enter / Escape | Select a date or close the current layer |
 
-### Fict 版 shadcn 组件
+## Languages and translations
 
-`fictcn.lock.json` 记录了 33 个 UI 组件和 `is-mobile` 工具。组件来自 CLI 0.6.0 的内置注册表。该版本提供 Calendar 和 Select，应用在此基础上组合出日期和时间选择器。
+**English is the default**, including in browsers configured for Chinese. Choose **Language** at the bottom of the sidebar to switch to Simplified Chinese or back to English. Dayflow remembers an explicit choice in `dayflow.language`. If storage is unavailable, the choice lasts until you leave or reload the page.
 
-| 场景 | 组件 |
+[`@fictjs/i18n`](https://github.com/fictjs/i18n) 0.1.1 updates labels, dates, plural forms, page titles, and accessible names as you switch. Both interface catalogs ship with the app, so switching languages requires no extra request.
+
+1. Edit the English source messages in [locales/en/common.json](locales/en/common.json) and the corresponding [Simplified Chinese translations](locales/zh-CN/common.json).
+2. Run `pnpm i18n`. The `@fictjs/i18n-tools` compiler validates message keys and arguments, then writes catalogs and types to the ignored `src/i18n.generated/` directory. Dev startup, builds, type checks, and unit tests run this step automatically. Run it again if you edit translations while the dev server is running.
+3. Review [fict-i18n.config.ts](fict-i18n.config.ts) for the source and fallback languages and [src/lib/i18n.ts](src/lib/i18n.ts) for the saved preference and initial render.
+
+The [English](locales/en/examples.json) and [Chinese](locales/zh-CN/examples.json) sample files supply the starter lists and tasks. Dayflow translates a sample field only while it still matches the original value. Your own titles, edits, notes, list names, and nickname stay as you entered them.
+
+## Project guide
+
+| Path | Responsibility |
 | --- | --- |
-| 日期跳转和日程选择 | Calendar、Popover、Drawer、ButtonGroup、Select、Separator |
-| 导航和用户信息 | Sidebar、Sheet、ScrollArea、Avatar、Kbd、Tooltip |
-| 任务输入和编辑 | Form、Field、Label、InputGroup、Input、Textarea、Button、Toggle、RadioGroup |
-| 封面、进度和任务列表 | Card、Progress、Item、Badge、Checkbox、Collapsible、DropdownMenu、Empty |
-| 弹窗、存储提示和撤销 | Dialog、AlertDialog、Alert、Toast |
+| [src/routes/index.tsx](src/routes/index.tsx) | Kit route, i18n provider, keyboard shortcuts, and responsive navigation |
+| [src/lib/planner.ts](src/lib/planner.ts) | Signals, derived views, task actions, and undo |
+| [src/lib/tasks.ts](src/lib/tasks.ts) | Local dates, sample data, filtering, and sorting |
+| [src/lib/storage.ts](src/lib/storage.ts) | Workspace validation and browser storage |
+| [src/components/pickers.tsx](src/components/pickers.tsx) | Calendar, time, list selection, and mobile drawers |
+| [src/components/ui/](src/components/ui/) | Local Fict shadcn components |
+| [src/styles/](src/styles/) and [public/lake.svg](public/lake.svg) | Responsive layout, themes, and four cover palettes |
 
-日期按本地日历保存，避免 UTC 转换导致日期偏移。时间用两个 Select 选择，范围为 00:00 至 23:59，精确到分钟。只选小时会默认整点，只选分钟会默认 00 时。可以只清除日期或只清除时间。窄屏或低高度窗口会将日历放到底部抽屉里。
+### Working with shadcn components
 
-用 `pnpm ui doctor` 检查项目配置，`pnpm ui diff` 查看组件定制。Calendar 增加了日期读音、周行语义和键盘导航。Select 在展开时挂载菜单，避免被外层弹窗隐藏。Popover、Tooltip 补充了 Portal 导出，Popover 还调整了标题层级。Dialog 和 Toast 的关闭标签跟随界面语言，Sheet 为遮罩提供了样式标记。升级组件时请保留这些改动。
+The project uses [`@fictjs/shadcn`](https://github.com/fictjs/shadcn) 0.7.1 with Kit's Node adapter and the `~` alias for `src/`. [fictcn.json](fictcn.json) selects the built-in registry. [fictcn.lock.json](fictcn.lock.json) tracks 40 entries, including the components and supporting utilities.
 
-页面以 `ssr: false` 在浏览器运行。任务和工作区设置写入当前站点的 `localStorage`，键为 `dayflow.workspace.v1`。同源标签页会接收保存事件，多个标签页同时修改时以最后一次写入为准。换浏览器、切换域名或端口会使用不同的数据。清除站点数据会丢失本地任务，没有账号或云端备份。存储不可用或已有数据无法解析时，页面显示提示，保留原记录，改动只在本页有效。
+```sh
+pnpm ui doctor
+pnpm ui diff
+pnpm ui update --dry-run
+```
 
-## 验证
+Use `pnpm ui add <name>` to add a component. Review the diff before updating. The local Toast provider accepts a translated close label. The app supplies full date labels to Calendar, mounts nested Select menus when opened, and restores keyboard focus after deleting a task.
+
+### Data and privacy
+
+The route uses `ssr: false`. Tasks and preferences live in `localStorage` under `dayflow.workspace.v1`. Tabs on the same origin share workspace updates, and the last write wins. Changing browsers, domains, or ports gives you a separate workspace.
+
+Clearing site data removes your tasks. There is no account or cloud backup. If storage is blocked or the saved workspace cannot be read, Dayflow displays a warning, leaves the existing record intact, and keeps changes only for that visit.
+
+## Test and build
 
 ```sh
 pnpm ui doctor
@@ -81,7 +94,7 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-生产构建和跨浏览器测试可使用以下命令。测试会自行启动独立服务。
+To run the production suite in Chromium, Firefox, and WebKit, build the Kit app first. Playwright starts its own server.
 
 ```sh
 pnpm build
@@ -89,11 +102,11 @@ pnpm exec playwright install chromium firefox webkit
 TEST_PRODUCTION=1 pnpm test:e2e --browser=all
 ```
 
-构建后可运行 `HOST=127.0.0.1 PORT=3000 node dist/index.js` 启动生产服务。
+To serve that build yourself, run `HOST=127.0.0.1 PORT=3000 node dist/index.js`.
 
 ## GitHub Pages
 
-`pnpm build:pages` 通过 Fict Kit 的 Vite 插件构建静态站点，输出到 `dist/pages/`。`src/entry-pages.ts` 直接挂载同一个首页组件，所有资源都使用相对路径。这个版本只需要静态文件。若将来增加服务端数据加载或更多路由，请同时检查这个入口。
+The [static entry point](src/entry-pages.ts) mounts the same home page directly in the browser. Vite writes the site to `dist/pages/` with relative asset paths and a separate bundle for third-party dependencies. Check this entry point when adding routes or server-side data loading.
 
 ```sh
 pnpm build:pages
@@ -102,6 +115,6 @@ pnpm test:pages
 pnpm preview:pages --host 127.0.0.1 --port 4173
 ```
 
-打开 [本地 Pages 预览](http://127.0.0.1:4173/todos-example/) 查看与线上一致的项目子路径。
+Open the [local Pages preview](http://127.0.0.1:4173/todos-example/) to test the same project path as the public site.
 
-[GitHub Actions 工作流](.github/workflows/pages.yml) 会在提交到 `main` 或向它发起拉取请求时检查组件、类型、代码规范并运行单元测试，随后构建并运行 Chromium 端到端测试。只有 `main` 的构建通过后才会部署到 `github-pages` 环境。也可以在 Actions 中选择 `main` 手动运行工作流。
+The [Pages workflow](.github/workflows/pages.yml) checks the component setup, types, lint rules, and unit tests on pushes and pull requests to `main`. It then builds the static site and runs the Chromium suite. A successful build on `main` deploys to GitHub Pages. You can also run the workflow manually from the Actions tab.
