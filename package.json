@@ -31,12 +31,12 @@
     "@fictjs/router": "^0.40.1",
     "@fictjs/runtime": "^0.40.1",
     "@fictjs/ssr": "^0.40.1",
-    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.3",
     "@internationalized/date": "^3.12.4",
     "class-variance-authority": "^0.7.1",
     "cn": "0.5.2",
     "fict": "^0.40.1",
-    "lucide": "^1.96.0"
+    "lucide": "^1.98.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
