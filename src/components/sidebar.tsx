@@ -87,10 +87,10 @@ function SearchBox({ app }: { app: Planner }) {
 }
 
 function LanguagePicker() {
-  const { locale, setLocale, t } = useI18n()
+  const { isLocale, locale, setLocale, t } = useI18n()
   async function change(event: Event) {
     const value = (event.currentTarget as HTMLSelectElement).value
-    if (value !== 'en' && value !== 'zh-CN') return
+    if (!isLocale(value)) return
     if (await setLocale(value)) {
       try {
         localStorage.setItem(languageKey, value)
